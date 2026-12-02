@@ -112,13 +112,29 @@ describe("presentation names", () => {
       expect(getProfileNames(result)).toEqual(["Anna", "Bob"]);
     });
 
-    it("trims names and limits their length", () => {
+    it("trims names and marks the cut when it shortens them", () => {
       const result = applyNames(data, {
         chatTitle: "",
         participants: { "user-1": `  ${"A".repeat(100)}  ` }
       });
 
-      expect(getProfileNames(result)).toContain("A".repeat(MAX_NAME_LENGTH));
+      expect(getProfileNames(result)).toContain(`${"A".repeat(MAX_NAME_LENGTH - 1)}…`);
+    });
+
+    it("keeps a name of exactly the maximum length whole", () => {
+      const name = "B".repeat(MAX_NAME_LENGTH);
+      const result = applyNames(data, { chatTitle: "", participants: { "user-1": name } });
+
+      expect(getProfileNames(result)).toContain(name);
+    });
+
+    it("does not leave a space before the ellipsis", () => {
+      const result = applyNames(data, {
+        chatTitle: `${"C".repeat(MAX_NAME_LENGTH - 2)} and more words`,
+        participants: {}
+      });
+
+      expect(result.chatTitle).toBe(`${"C".repeat(MAX_NAME_LENGTH - 2)}…`);
     });
 
     it("keeps slide order and IDs", () => {

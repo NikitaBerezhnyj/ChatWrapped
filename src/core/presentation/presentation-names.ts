@@ -10,13 +10,21 @@ export const MAX_NAME_LENGTH = 40;
 
 const ANONYMOUS_CHAT_TITLE = "Chat";
 
-function resolveName(original: string, custom: string | undefined): string {
-  const name = Array.from(custom?.trim() ?? "")
-    .slice(0, MAX_NAME_LENGTH)
-    .join("")
-    .trim();
+function limitLength(name: string): string {
+  const characters = Array.from(name);
 
-  return name || original;
+  if (characters.length <= MAX_NAME_LENGTH) {
+    return name;
+  }
+
+  return `${characters
+    .slice(0, MAX_NAME_LENGTH - 1)
+    .join("")
+    .trimEnd()}…`;
+}
+
+function resolveName(original: string, custom: string | undefined): string {
+  return limitLength(custom?.trim() ?? "") || original;
 }
 
 function getChatTitle(participants: PresentationParticipant[], originalTitle: string): string {
