@@ -7,7 +7,8 @@
 @import "./themes/retro-pop.css";
 
 :root {
-    --font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+    --font-family: "DM Sans Variable", "Helvetica Neue", Arial, sans-serif;
+    --font-display: "Space Grotesk Variable", var(--font-family);
 
     --color-background: #111113;
     --color-surface: #1c1c20;

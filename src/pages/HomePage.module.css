@@ -145,7 +145,7 @@
 }
 
 .previewCardBack strong {
-  font-family: "Space Grotesk", var(--font-family);
+  font-family: var(--font-display);
   font-size: 43px;
   line-height: 0.9;
   letter-spacing: -2px;
@@ -160,7 +160,7 @@
 
 .previewCardFront strong {
   align-self: center;
-  font-family: "Space Grotesk", var(--font-family);
+  font-family: var(--font-display);
   font-size: 125px;
   font-weight: 700;
   line-height: 1;
