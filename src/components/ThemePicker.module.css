@@ -97,3 +97,16 @@
     background: var(--story-accent);
     border-radius: var(--radius-full);
 }
+/* The swatches are the preview itself, so they keep their colours; the checked
+   card needs a mark that survives the system palette. */
+@media (forced-colors: active) {
+    .swatches,
+    .accent {
+        forced-color-adjust: none;
+    }
+
+    .radio:checked+.card {
+        outline: 3px solid Highlight;
+        outline-offset: 2px;
+    }
+}
