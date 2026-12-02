@@ -13,8 +13,6 @@ interface StoryPageProps {
   onClose: () => void;
 }
 
-const SLIDE_DURATION = 8_000;
-const TICK_INTERVAL = 50;
 const LONG_PRESS_DELAY = 350;
 const SWIPE_THRESHOLD = 60;
 
@@ -40,12 +38,10 @@ function StoryPage({ presentation, theme, onClose }: StoryPageProps) {
   const shareLabel = canShare ? "Share this slide" : "Save this slide as an image";
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const [progress, setProgress] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [hasStarted, setHasStarted] = useState(false);
   const [announcement, setAnnouncement] = useState("");
 
-  const elapsedRef = useRef(0);
   const viewportRef = useRef<HTMLDivElement>(null);
   const announcedIndexRef = useRef(activeIndex);
   const pointerStartRef = useRef<{ x: number; y: number } | null>(null);
@@ -62,8 +58,6 @@ function StoryPage({ presentation, theme, onClose }: StoryPageProps) {
         return;
       }
 
-      elapsedRef.current = 0;
-      setProgress(0);
       setIsPaused(false);
       setActiveIndex(index);
       setHasStarted(index > 0);
@@ -94,25 +88,6 @@ function StoryPage({ presentation, theme, onClose }: StoryPageProps) {
       setIsPaused(current => !current);
     }
   }, [isFirstSlide, isLastSlide]);
-
-  useEffect(() => {
-    if (!hasStarted || isPaused || isFirstSlide || isLastSlide) {
-      return;
-    }
-
-    const interval = window.setInterval(() => {
-      elapsedRef.current += TICK_INTERVAL;
-
-      if (elapsedRef.current >= SLIDE_DURATION) {
-        next();
-        return;
-      }
-
-      setProgress(elapsedRef.current / SLIDE_DURATION);
-    }, TICK_INTERVAL);
-
-    return () => window.clearInterval(interval);
-  }, [hasStarted, isPaused, isFirstSlide, isLastSlide, next]);
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -252,16 +227,14 @@ function StoryPage({ presentation, theme, onClose }: StoryPageProps) {
     }
   }
 
-  function getProgressWidth(index: number): string {
+  const isTimed = hasStarted && !isFirstSlide && !isLastSlide;
+
+  function getProgressState(index: number): "done" | "playing" | undefined {
     if (index < activeIndex) {
-      return "100%";
+      return "done";
     }
 
-    if (index === activeIndex) {
-      return `${Math.max(0, Math.min(1, progress)) * 100}%`;
-    }
-
-    return "0%";
+    return index === activeIndex && isTimed ? "playing" : undefined;
   }
 
   const activeSlide = slides[activeIndex];
@@ -280,10 +253,14 @@ function StoryPage({ presentation, theme, onClose }: StoryPageProps) {
         onPointerCancel={cancelGesture}
       >
         <div className={styles.story}>
-          <div className={styles.progress}>
+          <div className={styles.progress} data-paused={isPaused || undefined}>
             {slides.map((slide, index) => (
               <div className={styles.progressTrack} key={slide.id}>
-                <div className={styles.progressFill} style={{ width: getProgressWidth(index) }} />
+                <div
+                  className={styles.progressFill}
+                  data-state={getProgressState(index)}
+                  onAnimationEnd={next}
+                />
               </div>
             ))}
           </div>

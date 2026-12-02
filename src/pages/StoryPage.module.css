@@ -50,11 +50,29 @@
 }
 
 .progressFill {
-    width: 0;
     height: 100%;
     background: var(--story-progress-fill);
-    border-radius: inherit;
-    transition: width 50ms linear;
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+
+.progressFill[data-state="done"] {
+    transform: scaleX(1);
+}
+
+/* The animation is the slide timer: animationend advances the story. */
+.progressFill[data-state="playing"] {
+    animation: progress-fill 8s linear forwards;
+}
+
+.progress[data-paused] .progressFill {
+    animation-play-state: paused;
+}
+
+@keyframes progress-fill {
+    to {
+        transform: scaleX(1);
+    }
 }
 
 .header {
@@ -232,7 +250,7 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-    .story *,
+    .story *:not(.progressFill),
     .story *::before,
     .story *::after {
         scroll-behavior: auto !important;
