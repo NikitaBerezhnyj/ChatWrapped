@@ -73,7 +73,7 @@ export function useSlideShare(formatters: PreparedPresentation["formatters"], th
         setIsSharing(false);
       }
     },
-    [canShare, formatters, shareAgain]
+    [canShare, formatters, shareAgain, theme]
   );
 
   return { canShare, isSharing, notice, share };
