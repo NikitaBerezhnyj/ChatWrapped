@@ -103,7 +103,10 @@ function StoryPage({ presentation, theme, onClose }: StoryPageProps) {
         previous();
       }
 
-      if (event.code === "Space") {
+      const isOnControl =
+        event.target instanceof Element && event.target.closest("button, a, input") !== null;
+
+      if (event.code === "Space" && !isOnControl) {
         event.preventDefault();
         togglePause();
       }
