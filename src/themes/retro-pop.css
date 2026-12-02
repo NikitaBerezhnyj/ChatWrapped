@@ -5,17 +5,17 @@
 
     --slide-cover-background: #3155a4;
 
-    --slide-overview-background: #e95b43;
+    --slide-overview-background: #be321b;
     --slide-duration-background: #245b70;
     --slide-duration-accent: #a5e2df;
-    --slide-pace-background: #b66b32;
+    --slide-pace-background: #9c5315;
     --slide-pace-accent: #ffe39a;
     --slide-activity-background: #344b91;
     --slide-participants-background: #784b83;
-    --slide-text-background: #c34d65;
-    --slide-conversations-background: #35745e;
+    --slide-text-background: #a6324d;
+    --slide-conversations-background: #2f6e58;
     --slide-conversations-accent: #c1edbd;
-    --slide-achievements-background: #a77b32;
+    --slide-achievements-background: #8b600e;
     --slide-achievements-accent: #fff0a8;
     --slide-finale-background: #302343;
 }
