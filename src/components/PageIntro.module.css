@@ -1,5 +1,5 @@
 .title {
-  margin: 16px 0;
+  margin: var(--space-4) 0;
   font-family: var(--font-display);
   font-size: clamp(2.5rem, 8vw, 3.5rem);
   font-weight: 700;
@@ -16,7 +16,7 @@
 }
 
 .intro[data-size="hero"] .title {
-  margin: 25px 0;
+  margin: var(--space-6) 0;
   font-size: clamp(3.4375rem, 7vw, 6rem);
   line-height: 0.98;
 }

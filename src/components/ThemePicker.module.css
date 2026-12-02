@@ -1,12 +1,12 @@
 .picker {
   min-width: 0;
-  margin: 28px 0 0;
+  margin: var(--space-8) 0 0;
   padding: 0;
   border: 0;
 }
 
 .legend {
-  margin-bottom: 12px;
+  margin-bottom: var(--space-3);
   padding: 0;
   color: var(--color-subtle);
   font-size: var(--text-label);
@@ -18,7 +18,7 @@
 .options {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .option {
@@ -37,8 +37,8 @@
 .card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 10px;
+  gap: var(--space-2);
+  padding: var(--space-3);
   background: var(--story-background);
   border: 1px solid var(--color-border);
   transition: border-color var(--transition-fast);
