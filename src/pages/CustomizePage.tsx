@@ -102,7 +102,7 @@ function CustomizePage({
 
         <PageIntro
           title="Check the names"
-          description="These names appear on the slides. Change them or anonymize everything before you share anything."
+          description="These names appear on the slides. Rename people or anonymize everyone before you share."
         />
 
         <form onSubmit={handleSubmit}>
@@ -116,7 +116,7 @@ function CustomizePage({
             </button>
 
             <button className={styles.textButton} type="button" onClick={() => setNames(defaults)}>
-              Reset
+              Reset names
             </button>
           </div>
 
