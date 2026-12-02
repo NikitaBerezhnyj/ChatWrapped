@@ -9,6 +9,9 @@
     color: var(--story-text);
     background: var(--story-backdrop);
     font-family: var(--font-family);
+    touch-action: pan-y pinch-zoom;
+    -webkit-touch-callout: none;
+    user-select: none;
 }
 
 .story {

@@ -160,7 +160,31 @@ function StoryPage({ presentation, theme, onClose }: StoryPageProps) {
     }
   }
 
+  const cancelGesture = useCallback(() => {
+    if (longPressTimerRef.current !== null) {
+      window.clearTimeout(longPressTimerRef.current);
+      longPressTimerRef.current = null;
+    }
+
+    pointerStartRef.current = null;
+
+    if (longPressTriggeredRef.current) {
+      longPressTriggeredRef.current = false;
+      setIsPaused(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener("blur", cancelGesture);
+
+    return () => window.removeEventListener("blur", cancelGesture);
+  }, [cancelGesture]);
+
   function handlePointerDown(event: React.PointerEvent<HTMLElement>) {
+    if (!event.isPrimary) {
+      return;
+    }
+
     pointerStartRef.current = {
       x: event.clientX,
       y: event.clientY
@@ -181,6 +205,10 @@ function StoryPage({ presentation, theme, onClose }: StoryPageProps) {
   }
 
   function handlePointerUp(event: React.PointerEvent<HTMLElement>) {
+    if (!event.isPrimary) {
+      return;
+    }
+
     clearLongPressTimer();
 
     const start = pointerStartRef.current;
@@ -209,13 +237,6 @@ function StoryPage({ presentation, theme, onClose }: StoryPageProps) {
         previous();
       }
     }
-  }
-
-  function handlePointerCancel() {
-    clearLongPressTimer();
-    pointerStartRef.current = null;
-    setIsPaused(false);
-    longPressTriggeredRef.current = false;
   }
 
   function handleNavigationClick(direction: "previous" | "next") {
@@ -256,7 +277,7 @@ function StoryPage({ presentation, theme, onClose }: StoryPageProps) {
         data-story-theme={theme}
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerCancel}
+        onPointerCancel={cancelGesture}
       >
         <div className={styles.story}>
           <div className={styles.progress}>
