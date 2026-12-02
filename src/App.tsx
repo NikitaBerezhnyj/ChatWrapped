@@ -1,16 +1,21 @@
 import { useState } from "react";
 import { StoryErrorBoundary } from "./components/StoryErrorBoundary";
-import { applyNames, hideMessageTextSlides, type PreparedPresentation } from "./core/presentation";
+import type { Period } from "./core/period";
+import {
+  applyNames,
+  hideMessageTextSlides,
+  type PreparedPresentation,
+  type PresentationNames
+} from "./core/presentation";
 import { useTheme } from "./hooks/useTheme";
 import { buildPresentation, discardChat, importChat, type ImportedChat } from "./lib/chat-worker";
-import CustomizePage, { type StorySettings } from "./pages/CustomizePage";
+import CustomizePage from "./pages/CustomizePage";
 import HomePage from "./pages/HomePage";
 import StoryPage from "./pages/StoryPage";
 
 function App() {
   const [imported, setImported] = useState<ImportedChat | null>(null);
   const [presentation, setPresentation] = useState<PreparedPresentation | null>(null);
-  const [settings, setSettings] = useState<StorySettings | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -37,13 +42,10 @@ function App() {
     runTask(async () => setImported(await importChat(file)));
   }
 
-  function handleStartStory(storySettings: StorySettings) {
+  function handleStartStory(names: PresentationNames, hideTextSlides: boolean, period: Period) {
     if (!imported) {
       return;
     }
-
-    const { names, hideTextSlides, period } = storySettings;
-    setSettings(storySettings);
 
     runTask(async () => {
       const prepared = await buildPresentation(period);
@@ -59,22 +61,18 @@ function App() {
   function handleBack() {
     discardChat();
     setImported(null);
-    setSettings(null);
     setError(null);
   }
 
   function handleCloseStory() {
+    discardChat();
     setPresentation(null);
-  }
-
-  function handleStoryError() {
-    setPresentation(null);
-    handleBack();
+    setImported(null);
   }
 
   if (presentation) {
     return (
-      <StoryErrorBoundary onBack={handleStoryError}>
+      <StoryErrorBoundary onBack={handleCloseStory}>
         <StoryPage presentation={presentation} theme={theme} onClose={handleCloseStory} />
       </StoryErrorBoundary>
     );
@@ -85,7 +83,6 @@ function App() {
       <CustomizePage
         chat={imported}
         periods={imported.periods}
-        initialSettings={settings}
         isLoading={isLoading}
         error={error}
         theme={theme}

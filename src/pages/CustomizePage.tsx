@@ -17,21 +17,14 @@ import {
 import type { ThemeId } from "../themes/themes";
 import styles from "./CustomizePage.module.css";
 
-export interface StorySettings {
-  names: PresentationNames;
-  hideTextSlides: boolean;
-  period: Period;
-}
-
 interface CustomizePageProps {
   chat: ChatSummary;
   periods: AvailablePeriods;
-  initialSettings: StorySettings | null;
   theme: ThemeId;
   isLoading: boolean;
   error: string | null;
   onThemeChange: (theme: ThemeId) => void;
-  onStart: (settings: StorySettings) => void;
+  onStart: (names: PresentationNames, hideTextSlides: boolean, period: Period) => void;
   onBack: () => void;
 }
 
@@ -61,7 +54,6 @@ function NameField({ label, value, placeholder, onChange }: NameFieldProps) {
 function CustomizePage({
   chat,
   periods,
-  initialSettings,
   theme,
   isLoading,
   error,
@@ -72,9 +64,9 @@ function CustomizePage({
   const defaults = useMemo(() => getDefaultNames(chat), [chat]);
   const { participants } = chat;
 
-  const [names, setNames] = useState<PresentationNames>(initialSettings?.names ?? defaults);
-  const [hideTextSlides, setHideTextSlides] = useState(initialSettings?.hideTextSlides ?? false);
-  const [period, setPeriod] = useState<Period>(initialSettings?.period ?? null);
+  const [names, setNames] = useState<PresentationNames>(defaults);
+  const [hideTextSlides, setHideTextSlides] = useState(false);
+  const [period, setPeriod] = useState<Period>(null);
 
   function setChatTitle(chatTitle: string) {
     setNames(current => ({ ...current, chatTitle }));
@@ -89,7 +81,7 @@ function CustomizePage({
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    onStart({ names, hideTextSlides, period });
+    onStart(names, hideTextSlides, period);
   }
 
   return (
