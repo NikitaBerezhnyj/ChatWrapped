@@ -18,6 +18,19 @@ const TICK_INTERVAL = 50;
 const LONG_PRESS_DELAY = 350;
 const SWIPE_THRESHOLD = 60;
 
+function getTitleText(title: Element | null | undefined): string {
+  if (!title) {
+    return "";
+  }
+
+  const lines = title.children.length ? Array.from(title.children) : [title];
+
+  return lines
+    .map(line => line.textContent)
+    .join(" ")
+    .trim();
+}
+
 function StoryPage({ presentation, theme, onClose }: StoryPageProps) {
   const { slides } = presentation.data;
   const { formatters } = presentation;
@@ -30,8 +43,11 @@ function StoryPage({ presentation, theme, onClose }: StoryPageProps) {
   const [progress, setProgress] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [hasStarted, setHasStarted] = useState(false);
+  const [announcement, setAnnouncement] = useState("");
 
   const elapsedRef = useRef(0);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const announcedIndexRef = useRef(activeIndex);
   const pointerStartRef = useRef<{ x: number; y: number } | null>(null);
   const longPressTimerRef = useRef<number | null>(null);
   const longPressTriggeredRef = useRef(false);
@@ -124,6 +140,18 @@ function StoryPage({ presentation, theme, onClose }: StoryPageProps) {
 
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [next, previous, togglePause, onClose]);
+
+  useEffect(() => {
+    if (announcedIndexRef.current === activeIndex) {
+      return;
+    }
+
+    announcedIndexRef.current = activeIndex;
+
+    const titleText = getTitleText(viewportRef.current?.querySelector("h2"));
+
+    setAnnouncement(`Slide ${activeIndex + 1} of ${slides.length}. ${titleText}`.trim());
+  }, [activeIndex, slides.length]);
 
   function clearLongPressTimer() {
     if (longPressTimerRef.current !== null) {
@@ -277,7 +305,7 @@ function StoryPage({ presentation, theme, onClose }: StoryPageProps) {
             </div>
           </header>
 
-          <div className={styles.slideViewport} key={activeSlide.id}>
+          <div className={styles.slideViewport} key={activeSlide.id} ref={viewportRef}>
             <SlideRenderer
               slide={activeSlide}
               formatters={formatters}
@@ -285,6 +313,10 @@ function StoryPage({ presentation, theme, onClose }: StoryPageProps) {
               onReplay={replay}
             />
           </div>
+
+          <p className={styles.srOnly} aria-live="polite">
+            {announcement}
+          </p>
 
           {isPaused && <div className={styles.pausedIndicator}>PAUSED</div>}
 
