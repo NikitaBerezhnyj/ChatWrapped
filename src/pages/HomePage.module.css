@@ -113,7 +113,7 @@
   z-index: 1;
   gap: 15px;
   padding-top: 25px;
-  color: #17131f;
+  color: var(--color-background);
   background: #ff794b;
   transform: translate(-65px, -10px) rotate(-10deg);
 }
@@ -127,7 +127,7 @@
 
 .previewCardFront {
   z-index: 2;
-  color: #17131f;
+  color: var(--color-background);
   background: var(--color-accent);
   transform: translate(55px, 20px) rotate(8deg);
 }
