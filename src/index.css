@@ -20,6 +20,11 @@
     --color-error: #ff6c78;
     --color-border: rgb(255 255 255 / 12%);
 
+    --text-label: 11px;
+    --text-action: 12px;
+    --text-small: 13px;
+    --text-body: 16px;
+
     --space-1: 4px;
     --space-2: 8px;
     --space-3: 12px;

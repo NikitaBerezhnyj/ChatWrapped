@@ -68,7 +68,7 @@
 
 .brand {
     color: var(--story-brand);
-    font-size: 10px;
+    font-size: var(--text-label);
     font-weight: 800;
     letter-spacing: 0.16em;
     pointer-events: auto;
@@ -126,7 +126,7 @@
     display: flex;
     justify-content: space-between;
     color: var(--story-footer);
-    font-size: 10px;
+    font-size: var(--text-label);
     font-weight: 800;
     letter-spacing: 0.12em;
     pointer-events: none;
@@ -142,7 +142,7 @@
     background: var(--story-overlay-strong);
     border: 1px solid var(--story-border-subtle);
     border-radius: var(--radius-full);
-    font-size: 10px;
+    font-size: var(--text-label);
     font-weight: 800;
     letter-spacing: 0.14em;
     transform: translate(-50%, -50%);

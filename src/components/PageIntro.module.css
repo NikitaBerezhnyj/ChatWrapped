@@ -1,6 +1,6 @@
 .eyebrow {
     color: var(--color-accent);
-    font-size: 10px;
+    font-size: var(--text-label);
     font-weight: 800;
     letter-spacing: 2px;
 }
@@ -18,8 +18,8 @@
 .description {
     margin: 0;
     color: var(--color-muted);
-    font-size: 14px;
-    line-height: 1.8;
+    font-size: var(--text-body);
+    line-height: 1.6;
 }
 
 .intro[data-size="hero"] .title {
@@ -43,9 +43,5 @@
     .intro[data-size="hero"] .title {
         font-size: clamp(48px, 13vw, 64px);
         letter-spacing: -3.5px;
-    }
-
-    .intro[data-size="hero"] .description {
-        font-size: 13px;
     }
 }
