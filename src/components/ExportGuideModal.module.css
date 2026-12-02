@@ -51,8 +51,10 @@
   content: "";
 }
 
-.close:hover {
-  border-color: var(--color-text);
+@media (hover: hover) {
+  .close:hover {
+    border-color: var(--color-text);
+  }
 }
 
 .steps {

@@ -39,12 +39,14 @@
   color: var(--color-subtle);
 }
 
-.back:hover {
-  color: var(--color-text);
-}
+@media (hover: hover) {
+  .back:hover {
+    color: var(--color-text);
+  }
 
-.textButton:hover {
-  color: var(--color-accent-hover);
+  .textButton:hover {
+    color: var(--color-accent-hover);
+  }
 }
 
 .toolbar {

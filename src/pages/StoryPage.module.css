@@ -144,8 +144,10 @@
   content: "";
 }
 
-.iconButton:hover:not(:disabled) {
-  background: var(--story-overlay-hover);
+@media (hover: hover) {
+  .iconButton:hover:not(:disabled) {
+    background: var(--story-overlay-hover);
+  }
 }
 
 .iconButton:active:not(:disabled) {

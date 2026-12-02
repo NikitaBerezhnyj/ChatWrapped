@@ -44,8 +44,10 @@
   transition: border-color var(--transition-fast);
 }
 
-.option:hover .card {
-  border-color: var(--color-subtle);
+@media (hover: hover) {
+  .option:hover .card {
+    border-color: var(--color-subtle);
+  }
 }
 
 .radio:checked + .card {

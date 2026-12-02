@@ -19,10 +19,12 @@
     opacity var(--transition-fast);
 }
 
-.button:hover:not(:disabled) {
-  background: var(--color-accent-hover);
-  border-color: var(--color-accent-hover);
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .button:hover:not(:disabled) {
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+    transform: translateY(-2px);
+  }
 }
 
 .button:disabled {
@@ -35,8 +37,10 @@
   background: transparent;
 }
 
-.outline:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+@media (hover: hover) {
+  .outline:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
