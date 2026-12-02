@@ -67,6 +67,17 @@ body {
     background: var(--color-background);
 }
 
+h1,
+h2,
+h3 {
+    text-wrap: balance;
+}
+
+p,
+li {
+    text-wrap: pretty;
+}
+
 button,
 input {
     font: inherit;
