@@ -54,6 +54,10 @@ describe("tokenize", () => {
     expect(tokenize("Hello 😂!!! World")).toEqual(["hello", "world"]);
   });
 
+  it("does not turn an emoji's variation selector into a word", () => {
+    expect(tokenize("ok ❤️ see you")).toEqual(["ok", "see", "you"]);
+  });
+
   it("returns an empty array for empty text", () => {
     expect(tokenize("")).toEqual([]);
   });
