@@ -1,7 +1,7 @@
 .title {
   margin: 16px 0;
   font-family: var(--font-display);
-  font-size: clamp(40px, 8vw, 56px);
+  font-size: clamp(2.5rem, 8vw, 3.5rem);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -3px;
@@ -17,7 +17,7 @@
 
 .intro[data-size="hero"] .title {
   margin: 25px 0;
-  font-size: clamp(55px, 7vw, 96px);
+  font-size: clamp(3.4375rem, 7vw, 6rem);
   line-height: 0.98;
   letter-spacing: -6px;
 }
@@ -34,7 +34,7 @@
 
 @media (max-width: 480px) {
   .intro[data-size="hero"] .title {
-    font-size: clamp(48px, 13vw, 64px);
+    font-size: clamp(3rem, 13vw, 4rem);
     letter-spacing: -3.5px;
   }
 }

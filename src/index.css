@@ -45,10 +45,10 @@
   --color-error: #ff6c78;
   --color-border: rgb(255 255 255 / 12%);
 
-  --text-label: 11px;
-  --text-action: 12px;
-  --text-small: 13px;
-  --text-body: 16px;
+  --text-label: 0.6875rem;
+  --text-action: 0.75rem;
+  --text-small: 0.8125rem;
+  --text-body: 1rem;
 
   --space-1: 4px;
   --space-2: 8px;
