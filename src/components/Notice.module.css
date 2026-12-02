@@ -18,6 +18,7 @@
 }
 
 .action {
+  position: relative;
   padding: 0;
   color: var(--color-accent);
   background: none;
@@ -27,4 +28,11 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   cursor: pointer;
+}
+
+/* The text stays small; the tap area around it is 44px tall. */
+.action::before {
+  position: absolute;
+  inset: calc(50% - 22px) -10px;
+  content: "";
 }

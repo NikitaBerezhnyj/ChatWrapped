@@ -9,6 +9,7 @@
 
 .back,
 .textButton {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -22,6 +23,14 @@
   text-transform: uppercase;
   cursor: pointer;
   transition: color var(--transition-fast);
+}
+
+/* The text stays small; the tap area around it is 44px tall. */
+.back::before,
+.textButton::before {
+  position: absolute;
+  inset: calc(50% - 22px) -10px;
+  content: "";
 }
 
 .back {
