@@ -15,7 +15,7 @@ interface Props {
   stats?: Array<{ value: ReactNode; label: string }>;
   footnote?: ReactNode;
   children?: ReactNode;
-  singleLineTitle?: boolean;
+  clampTitle?: boolean;
 }
 
 export function StatSlide({
@@ -26,11 +26,11 @@ export function StatSlide({
   stats = [],
   footnote,
   children,
-  singleLineTitle = false
+  clampTitle = false
 }: Props) {
   return (
     <SlideFrame tone={tone} kicker={kicker} footnote={footnote}>
-      <Title lines={title} singleLine={singleLineTitle} />
+      <Title lines={title} clamped={clampTitle} />
 
       <div className={styles.hero} data-size={hero.size ?? "lg"}>
         <strong className={styles.value}>{hero.value}</strong>

@@ -4,15 +4,15 @@ interface Props {
   lines: string[];
   display?: boolean;
   outlineLine?: number;
-  singleLine?: boolean;
+  clamped?: boolean;
 }
 
-export function Title({ lines, display, outlineLine, singleLine }: Props) {
+export function Title({ lines, display, outlineLine, clamped }: Props) {
   return (
     <h2
       className={styles.title}
       data-display={display || undefined}
-      data-single-line={singleLine || undefined}
+      data-clamped={clamped || undefined}
     >
       {lines.map((line, index) => (
         <span key={line} data-outline={index === outlineLine || undefined}>

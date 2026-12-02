@@ -39,7 +39,7 @@ export function ParticipantProfileSlide({ slide, formatters }: Props) {
         size: "md"
       }}
       stats={stats}
-      singleLineTitle
+      clampTitle
     >
       {participant.distinctiveWords.length > 0 && (
         <div className={styles.words}>

@@ -26,9 +26,14 @@
     -webkit-text-stroke: 1.5px var(--story-text);
 }
 
-.title[data-single-line] span {
+.title[data-clamped] {
+    font-size: calc(var(--u) * 9);
+}
+
+.title[data-clamped] span {
+    display: -webkit-box;
     overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    line-height: 1.2;
+    line-height: 1.05;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
 }
