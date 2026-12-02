@@ -45,7 +45,6 @@ function HomePage({ isLoading, error, onImport }: HomePageProps) {
           <div className={styles.heroContent}>
             <PageIntro
               size="hero"
-              eyebrow="A NEW WAY TO LOOK BACK"
               title={
                 <>
                   Your conversations.

@@ -93,7 +93,6 @@ function CustomizePage({
         </button>
 
         <PageIntro
-          eyebrow="BEFORE YOU START"
           title="Check the names"
           description="These names appear on the slides. Change them or anonymize everything before you share anything."
         />
