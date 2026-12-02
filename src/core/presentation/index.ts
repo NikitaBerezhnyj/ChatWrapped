@@ -16,8 +16,9 @@ export {
   applyNames,
   getAnonymousNames,
   getDefaultNames,
-  getParticipantList,
   MAX_NAME_LENGTH,
+  summarizeChat,
+  type ChatSummary,
   type PresentationNames
 } from "./presentation-names";
 

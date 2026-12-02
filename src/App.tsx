@@ -77,7 +77,7 @@ function App() {
   if (imported) {
     return (
       <CustomizePage
-        chat={imported.chat}
+        chat={imported}
         periods={imported.periods}
         isLoading={isLoading}
         error={error}

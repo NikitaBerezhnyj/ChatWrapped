@@ -35,29 +35,38 @@ function getChatTitle(participants: PresentationParticipant[], originalTitle: st
   return `${participants[0].name} & ${participants[1].name}`;
 }
 
-export function getParticipantList(chat: ChatData): Participant[] {
+/** What the naming step needs from a chat: participants ordered by message count. */
+export interface ChatSummary {
+  title: string;
+  participants: Participant[];
+}
+
+export function summarizeChat(chat: ChatData): ChatSummary {
   const counts = new Map<string | null, number>();
 
   for (const message of chat.messages) {
     counts.set(message.senderId, (counts.get(message.senderId) ?? 0) + 1);
   }
 
-  return [...chat.participants].sort((a, b) => (counts.get(b.id) ?? 0) - (counts.get(a.id) ?? 0));
+  return {
+    title: chat.title,
+    participants: [...chat.participants].sort(
+      (a, b) => (counts.get(b.id) ?? 0) - (counts.get(a.id) ?? 0)
+    )
+  };
 }
 
-export function getDefaultNames(chat: ChatData): PresentationNames {
-  const participants = getParticipantList(chat);
-
+export function getDefaultNames({ title, participants }: ChatSummary): PresentationNames {
   return {
-    chatTitle: getChatTitle(participants, chat.title),
+    chatTitle: getChatTitle(participants, title),
     participants: Object.fromEntries(
       participants.map(participant => [participant.id, participant.name])
     )
   };
 }
 
-export function getAnonymousNames(chat: ChatData): PresentationNames {
-  const anonymousParticipants = getParticipantList(chat).map((participant, index) => ({
+export function getAnonymousNames({ participants }: ChatSummary): PresentationNames {
+  const anonymousParticipants = participants.map((participant, index) => ({
     ...participant,
     name: `Person ${index + 1}`
   }));

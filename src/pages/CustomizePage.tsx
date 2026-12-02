@@ -6,20 +6,19 @@ import { Page } from "../components/Page";
 import { PageIntro } from "../components/PageIntro";
 import { PeriodPicker } from "../components/PeriodPicker";
 import { ThemePicker } from "../components/ThemePicker";
-import type { ChatData } from "../core/models";
 import type { AvailablePeriods, Period } from "../core/period";
 import {
   getAnonymousNames,
   getDefaultNames,
-  getParticipantList,
   MAX_NAME_LENGTH,
+  type ChatSummary,
   type PresentationNames
 } from "../core/presentation";
 import type { ThemeId } from "../themes/themes";
 import styles from "./CustomizePage.module.css";
 
 interface CustomizePageProps {
-  chat: ChatData;
+  chat: ChatSummary;
   periods: AvailablePeriods;
   theme: ThemeId;
   isLoading: boolean;
@@ -63,7 +62,7 @@ function CustomizePage({
   onBack
 }: CustomizePageProps) {
   const defaults = useMemo(() => getDefaultNames(chat), [chat]);
-  const participants = useMemo(() => getParticipantList(chat), [chat]);
+  const { participants } = chat;
 
   const [names, setNames] = useState<PresentationNames>(defaults);
   const [hideTextSlides, setHideTextSlides] = useState(false);

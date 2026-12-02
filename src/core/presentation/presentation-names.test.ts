@@ -6,7 +6,8 @@ import {
   applyNames,
   getAnonymousNames,
   getDefaultNames,
-  MAX_NAME_LENGTH
+  MAX_NAME_LENGTH,
+  summarizeChat
 } from "./presentation-names";
 import type { PresentationData } from "./types";
 
@@ -70,7 +71,7 @@ describe("presentation names", () => {
 
   describe("getDefaultNames", () => {
     it("returns participant names and builds a title for two participants", () => {
-      expect(getDefaultNames(chat)).toEqual({
+      expect(getDefaultNames(summarizeChat(chat))).toEqual({
         chatTitle: "Alice & Bob",
         participants: { "user-1": "Alice", "user-2": "Bob" }
       });
@@ -160,14 +161,14 @@ describe("presentation names", () => {
 
   describe("getAnonymousNames", () => {
     it("numbers participants by activity and builds an anonymous title", () => {
-      expect(getAnonymousNames(chat)).toEqual({
+      expect(getAnonymousNames(summarizeChat(chat))).toEqual({
         chatTitle: "Person 1 & Person 2",
         participants: { "user-1": "Person 1", "user-2": "Person 2" }
       });
     });
 
     it("hides the original names once applied", () => {
-      const serialized = JSON.stringify(applyNames(data, getAnonymousNames(chat)));
+      const serialized = JSON.stringify(applyNames(data, getAnonymousNames(summarizeChat(chat))));
 
       expect(serialized).not.toContain("Alice");
       expect(serialized).not.toContain("Bob");
@@ -177,7 +178,9 @@ describe("presentation names", () => {
 
   describe("chat title", () => {
     it("keeps the original title for one participant", () => {
-      const result = getDefaultNames({ ...chat, participants: [chat.participants[0]] });
+      const result = getDefaultNames(
+        summarizeChat({ ...chat, participants: [chat.participants[0]] })
+      );
 
       expect(result.chatTitle).toBe("Alice and Bob");
     });
@@ -185,21 +188,25 @@ describe("presentation names", () => {
     it("keeps the original title for more than two participants", () => {
       const participants = [...chat.participants, { id: "user-3", name: "Charlie" }];
 
-      expect(getDefaultNames({ ...chat, participants }).chatTitle).toBe("Alice and Bob");
+      expect(getDefaultNames(summarizeChat({ ...chat, participants })).chatTitle).toBe(
+        "Alice and Bob"
+      );
     });
 
     it("uses participant names for a two-person chat", () => {
-      expect(getDefaultNames(chat).chatTitle).toBe("Alice & Bob");
+      expect(getDefaultNames(summarizeChat(chat)).chatTitle).toBe("Alice & Bob");
     });
 
     it("orders participants by message count", () => {
       const participants = [...chat.participants].reverse();
 
-      expect(getAnonymousNames({ ...chat, participants }).participants["user-1"]).toBe("Person 1");
+      expect(
+        getAnonymousNames(summarizeChat({ ...chat, participants })).participants["user-1"]
+      ).toBe("Person 1");
     });
 
     it("uses anonymous participant names for a two-person chat", () => {
-      expect(getAnonymousNames(chat).chatTitle).toBe("Person 1 & Person 2");
+      expect(getAnonymousNames(summarizeChat(chat)).chatTitle).toBe("Person 1 & Person 2");
     });
   });
 });

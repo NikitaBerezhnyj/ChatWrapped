@@ -9,11 +9,12 @@ import {
 import {
   DEFAULT_PRESENTATION_FORMATTING_OPTIONS,
   LocalPresentationService,
+  summarizeChat,
+  type ChatSummary,
   type PresentationData
 } from "../core/presentation";
 
-export interface ImportedChat {
-  chat: ChatData;
+export interface ImportedChat extends ChatSummary {
   periods: AvailablePeriods;
 }
 
@@ -33,7 +34,7 @@ async function handleRequest(request: ChatWorkerRequest): Promise<ImportedChat |
   if (request.type === "import") {
     importedChat = parseChatExport(await request.file.text());
 
-    return { chat: importedChat, periods: getAvailablePeriods(importedChat, timezone) };
+    return { ...summarizeChat(importedChat), periods: getAvailablePeriods(importedChat, timezone) };
   }
 
   if (!importedChat) {
