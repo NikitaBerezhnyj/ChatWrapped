@@ -43,8 +43,9 @@ function StoryPage({ presentation, theme, onClose }: StoryPageProps) {
   const [hasStarted, setHasStarted] = useState(false);
   const [announcement, setAnnouncement] = useState("");
 
+  const storyRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
-  const announcedIndexRef = useRef(activeIndex);
+  const announcedIndexRef = useRef(-1);
   const pointerStartRef = useRef<{ x: number; y: number } | null>(null);
   const longPressTimerRef = useRef<number | null>(null);
   const longPressTriggeredRef = useRef(false);
@@ -120,6 +121,15 @@ function StoryPage({ presentation, theme, onClose }: StoryPageProps) {
 
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [next, previous, togglePause, onClose]);
+
+  // Runs on open and after every slide change: the button that had focus may be gone.
+  useEffect(() => {
+    const story = storyRef.current;
+
+    if (story && !story.contains(document.activeElement)) {
+      story.focus({ preventScroll: true });
+    }
+  }, [activeIndex]);
 
   useEffect(() => {
     if (announcedIndexRef.current === activeIndex) {
@@ -257,7 +267,7 @@ function StoryPage({ presentation, theme, onClose }: StoryPageProps) {
         onPointerUp={handlePointerUp}
         onPointerCancel={cancelGesture}
       >
-        <div className={styles.story}>
+        <div className={styles.story} ref={storyRef} tabIndex={-1}>
           <div className={styles.progress} data-paused={isPaused || undefined}>
             {slides.map((slide, index) => (
               <div className={styles.progressTrack} key={slide.id}>

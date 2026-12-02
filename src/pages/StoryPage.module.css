@@ -31,6 +31,11 @@
   --u: min(1cqw, calc(1cqh * 9 / 16));
 }
 
+/* Focus only parks here so it never drops to <body>; it is not a tab stop. */
+.story:focus {
+  outline: none;
+}
+
 .progress {
   position: absolute;
   top: 12px;
