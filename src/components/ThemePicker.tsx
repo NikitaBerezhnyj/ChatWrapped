@@ -9,7 +9,7 @@ interface ThemePickerProps {
 export function ThemePicker({ value, onChange }: ThemePickerProps) {
   return (
     <fieldset className={styles.picker}>
-      <legend className={styles.legend}>THEME</legend>
+      <legend className={styles.legend}>Theme</legend>
 
       <div className={styles.options}>
         {THEMES.map(theme => (

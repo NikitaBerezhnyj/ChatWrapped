@@ -283,7 +283,7 @@ function StoryPage({ presentation, theme, onClose }: StoryPageProps) {
           </div>
 
           <header className={styles.header}>
-            <span className={styles.brand}>CHAT WRAPPED</span>
+            <span className={styles.brand}>Chat Wrapped</span>
 
             <div className={styles.headerActions}>
               <button
@@ -338,7 +338,7 @@ function StoryPage({ presentation, theme, onClose }: StoryPageProps) {
             {announcement}
           </p>
 
-          {isPaused && <div className={styles.pausedIndicator}>PAUSED</div>}
+          {isPaused && <div className={styles.pausedIndicator}>Paused</div>}
 
           <div className={styles.navigation}>
             <button

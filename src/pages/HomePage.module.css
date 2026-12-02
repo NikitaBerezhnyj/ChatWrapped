@@ -17,6 +17,7 @@
   font-weight: 800;
   letter-spacing: var(--tracking-caps);
   text-decoration: none;
+  text-transform: uppercase;
 }
 
 .brandSymbol {
@@ -72,6 +73,7 @@
   font-size: var(--text-label);
   font-weight: 700;
   letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
 }
 
 .privacyDot {
@@ -169,6 +171,7 @@
   font-size: var(--text-label);
   font-weight: 700;
   letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
 }
 
 @media (max-width: 800px) {

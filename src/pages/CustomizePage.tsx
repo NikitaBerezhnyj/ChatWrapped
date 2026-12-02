@@ -97,7 +97,7 @@ function CustomizePage({
       <div className={styles.content}>
         <button className={styles.back} type="button" onClick={onBack} disabled={isLoading}>
           <ArrowLeft width={14} aria-hidden="true" />
-          BACK
+          Back
         </button>
 
         <PageIntro
@@ -112,17 +112,17 @@ function CustomizePage({
               type="button"
               onClick={() => setNames(getAnonymousNames(chat))}
             >
-              ANONYMIZE
+              Anonymize
             </button>
 
             <button className={styles.textButton} type="button" onClick={() => setNames(defaults)}>
-              RESET
+              Reset
             </button>
           </div>
 
           <div className={styles.fields}>
             <NameField
-              label="CHAT TITLE"
+              label="Chat title"
               value={names.chatTitle}
               placeholder={defaults.chatTitle}
               onChange={setChatTitle}
@@ -163,7 +163,7 @@ function CustomizePage({
           {error && <ErrorMessage message={error} />}
 
           <Button className={styles.startButton} type="submit" disabled={isLoading}>
-            <span>{isLoading ? "ANALYZING..." : "START STORY"}</span>
+            <span>{isLoading ? "Analyzing…" : "Start story"}</span>
             {!isLoading && <ArrowUpRight width={19} aria-hidden="true" />}
           </Button>
         </form>

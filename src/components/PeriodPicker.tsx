@@ -38,7 +38,7 @@ export function PeriodPicker({ periods, value, onChange }: PeriodPickerProps) {
 
   return (
     <fieldset className={styles.picker}>
-      <legend className={styles.legend}>PERIOD</legend>
+      <legend className={styles.legend}>Period</legend>
 
       <div className={styles.controls}>
         <select

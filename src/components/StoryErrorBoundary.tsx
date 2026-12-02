@@ -39,7 +39,7 @@ export class StoryErrorBoundary extends Component<Props, State> {
           />
 
           <Button className={styles.button} onClick={this.props.onBack}>
-            <span>BACK TO START</span>
+            <span>Back to start</span>
             <RotateCcw width={16} aria-hidden="true" />
           </Button>
         </div>

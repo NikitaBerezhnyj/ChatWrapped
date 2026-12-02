@@ -36,7 +36,7 @@ function HomePage({ isLoading, error, onImport }: HomePageProps) {
               src={`${import.meta.env.BASE_URL}favicon.svg`}
               alt=""
             />
-            <span>CHAT WRAPPED</span>
+            <span>Chat Wrapped</span>
           </a>
         </header>
 
@@ -64,12 +64,12 @@ function HomePage({ isLoading, error, onImport }: HomePageProps) {
 
             <div className={styles.actions}>
               <Button disabled={isLoading} onClick={() => inputRef.current?.click()}>
-                <span>{isLoading ? "ANALYZING..." : "IMPORT TELEGRAM EXPORT"}</span>
+                <span>{isLoading ? "Analyzing…" : "Import Telegram export"}</span>
                 {!isLoading && <ArrowUpRight width={19} aria-hidden="true" />}
               </Button>
 
               <Button variant="outline" onClick={() => setIsGuideOpen(true)}>
-                <span>HOW IT WORKS?</span>
+                <span>How it works?</span>
                 <CircleHelp width={19} aria-hidden="true" />
               </Button>
             </div>
@@ -84,7 +84,7 @@ function HomePage({ isLoading, error, onImport }: HomePageProps) {
 
             <div className={styles.privacyNote}>
               <span className={styles.privacyDot} />
-              YOUR DATA STAYS IN YOUR BROWSER
+              Your data stays in your browser
             </div>
           </div>
 
@@ -109,8 +109,8 @@ function HomePage({ isLoading, error, onImport }: HomePageProps) {
         </section>
 
         <footer className={styles.footer}>
-          <span>CHAT WRAPPED</span>
-          <span>MADE OF MESSAGES.</span>
+          <span>Chat Wrapped</span>
+          <span>Made of messages.</span>
         </footer>
       </Page>
 
