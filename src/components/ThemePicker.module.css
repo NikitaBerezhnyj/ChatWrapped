@@ -11,7 +11,7 @@
   color: var(--color-subtle);
   font-size: var(--text-label);
   font-weight: 700;
-  letter-spacing: 1.8px;
+  letter-spacing: var(--tracking-caps);
 }
 
 .options {

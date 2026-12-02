@@ -15,7 +15,7 @@
   color: inherit;
   font-size: var(--text-label);
   font-weight: 800;
-  letter-spacing: 2px;
+  letter-spacing: var(--tracking-caps);
   text-decoration: none;
 }
 
@@ -71,7 +71,7 @@
   color: var(--color-subtle);
   font-size: var(--text-label);
   font-weight: 700;
-  letter-spacing: 1.2px;
+  letter-spacing: var(--tracking-caps);
 }
 
 .privacyDot {
@@ -104,7 +104,7 @@
 .previewCard small {
   font-size: 8px;
   font-weight: 800;
-  letter-spacing: 1.5px;
+  letter-spacing: var(--tracking-caps);
 }
 
 .previewCardBack {
@@ -120,7 +120,7 @@
   font-family: var(--font-display);
   font-size: 43px;
   line-height: 0.9;
-  letter-spacing: -2px;
+  letter-spacing: -0.04em;
 }
 
 .previewCardFront {
@@ -168,7 +168,7 @@
   color: var(--color-subtle);
   font-size: var(--text-label);
   font-weight: 700;
-  letter-spacing: 1.8px;
+  letter-spacing: var(--tracking-caps);
 }
 
 @media (max-width: 800px) {
