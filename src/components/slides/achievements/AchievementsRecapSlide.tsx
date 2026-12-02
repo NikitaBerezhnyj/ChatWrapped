@@ -26,7 +26,7 @@ export function AchievementsRecapSlide({ slide }: Props) {
         label: achievements.length === 1 ? "ACHIEVEMENT" : "ACHIEVEMENTS",
         size: "md"
       }}
-          >
+    >
       <ul className={styles.grid}>
         {listed.map((achievement, index) => (
           <li

@@ -1,66 +1,66 @@
 .emblem {
-    display: grid;
-    width: calc(var(--u) * 26);
-    height: calc(var(--u) * 26);
-    place-items: center;
-    border: 2px solid var(--tone-accent);
-    border-radius: 50%;
-    transform: rotate(-8deg);
+  display: grid;
+  width: calc(var(--u) * 26);
+  height: calc(var(--u) * 26);
+  place-items: center;
+  border: 2px solid var(--tone-accent);
+  border-radius: 50%;
+  transform: rotate(-8deg);
 }
 
 .emblemInner {
-    display: grid;
-    width: calc(var(--u) * 19);
-    height: calc(var(--u) * 19);
-    place-items: center;
-    border-radius: 50%;
-    background: var(--tone-accent);
-    color: var(--tone-bg);
-    font-size: calc(var(--u) * 9);
-    transform: rotate(8deg);
+  display: grid;
+  width: calc(var(--u) * 19);
+  height: calc(var(--u) * 19);
+  place-items: center;
+  border-radius: 50%;
+  background: var(--tone-accent);
+  color: var(--tone-bg);
+  font-size: calc(var(--u) * 9);
+  transform: rotate(8deg);
 }
 
 .text {
-    display: flex;
-    flex-direction: column;
-    gap: calc(var(--u) * 3);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 3);
 }
 
 .category {
-    color: var(--tone-accent);
-    font-size: var(--fs-label);
-    font-weight: 800;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+  color: var(--tone-accent);
+  font-size: var(--fs-label);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }
 
 .description {
-    max-width: 75%;
-    margin: 0;
-    color: var(--story-muted);
-    font-size: var(--fs-body);
-    line-height: 1.55;
+  max-width: 75%;
+  margin: 0;
+  color: var(--story-muted);
+  font-size: var(--fs-body);
+  line-height: 1.55;
 }
 
 .holders {
-    display: flex;
-    flex-direction: column;
-    gap: calc(var(--u) * 1.5);
-    padding-top: calc(var(--u) * 5);
-    border-top: 1px solid var(--story-decoration-border);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 1.5);
+  padding-top: calc(var(--u) * 5);
+  border-top: 1px solid var(--story-decoration-border);
 }
 
 .holdersLabel {
-    color: var(--tone-accent);
-    font-size: var(--fs-label);
-    font-weight: 800;
-    letter-spacing: 0.16em;
+  color: var(--tone-accent);
+  font-size: var(--fs-label);
+  font-weight: 800;
+  letter-spacing: 0.16em;
 }
 
 .holdersNames {
-    font-size: calc(var(--u) * 5);
-    font-weight: 800;
-    letter-spacing: -0.035em;
-    line-height: 1.3;
-    overflow-wrap: anywhere;
+  font-size: calc(var(--u) * 5);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
 }

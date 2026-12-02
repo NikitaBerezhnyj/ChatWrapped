@@ -15,7 +15,11 @@ export function TextEmojisSlide({ slide, formatters }: Props) {
   const [leading, ...others] = slide.emojis;
 
   return (
-    <SlideFrame tone="text" kicker="MOST USED EMOJIS" footnote="NUMBER NEXT TO AN EMOJI = TIMES USED">
+    <SlideFrame
+      tone="text"
+      kicker="MOST USED EMOJIS"
+      footnote="NUMBER NEXT TO AN EMOJI = TIMES USED"
+    >
       <Title lines={["The most", "used emojis."]} />
 
       <div className={styles.leading}>

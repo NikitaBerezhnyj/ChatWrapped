@@ -19,11 +19,7 @@ export function TextWordsSlide({ slide, formatters }: Props) {
   const maxCount = Math.max(...words.map(word => word.count), 1);
 
   return (
-    <SlideFrame
-      tone="text"
-      kicker="MOST USED WORDS"
-      footnote="NUMBER NEXT TO A WORD = TIMES USED"
-    >
+    <SlideFrame tone="text" kicker="MOST USED WORDS" footnote="NUMBER NEXT TO A WORD = TIMES USED">
       <Title lines={["The most", "used words."]} />
 
       <ul className={styles.cloud}>

@@ -1,39 +1,39 @@
 .title {
-    position: relative;
-    margin: 0;
-    font-size: var(--fs-title);
-    font-weight: 900;
-    letter-spacing: -0.035em;
-    line-height: 0.98;
-    overflow-wrap: anywhere;
-    text-wrap: balance;
+  position: relative;
+  margin: 0;
+  font-size: var(--fs-title);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
 .title span {
-    display: block;
+  display: block;
 }
 
 .title[data-display] {
-    font-size: calc(var(--u) * 15);
-    font-weight: 950;
-    letter-spacing: -0.04em;
-    line-height: 0.88;
-    text-transform: uppercase;
+  font-size: calc(var(--u) * 15);
+  font-weight: 950;
+  letter-spacing: -0.04em;
+  line-height: 0.88;
+  text-transform: uppercase;
 }
 
 .title span[data-outline] {
-    color: transparent;
-    -webkit-text-stroke: 1.5px var(--story-text);
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--story-text);
 }
 
 .title[data-clamped] {
-    font-size: calc(var(--u) * 9);
+  font-size: calc(var(--u) * 9);
 }
 
 .title[data-clamped] span {
-    display: -webkit-box;
-    overflow: hidden;
-    line-height: 1.05;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
+  display: -webkit-box;
+  overflow: hidden;
+  line-height: 1.05;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }

@@ -1,45 +1,45 @@
 .words {
-    display: flex;
-    flex-direction: column;
-    gap: calc(var(--u) * 2);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 2);
 }
 
 .wordsLabel {
-    color: var(--story-muted);
-    font-size: var(--fs-label);
-    font-weight: 850;
-    letter-spacing: 0.12em;
+  color: var(--story-muted);
+  font-size: var(--fs-label);
+  font-weight: 850;
+  letter-spacing: 0.12em;
 }
 
 .wordsList {
-    margin: 0;
-    font-size: calc(var(--u) * 4.2);
-    font-weight: 850;
-    overflow-wrap: anywhere;
+  margin: 0;
+  font-size: calc(var(--u) * 4.2);
+  font-weight: 850;
+  overflow-wrap: anywhere;
 }
 
 .share {
-    display: flex;
-    flex-direction: column;
-    gap: calc(var(--u) * 2);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 2);
 }
 
 .shareHeader {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: calc(var(--u) * 3);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(var(--u) * 3);
 }
 
 .shareHeader span {
-    color: var(--story-muted);
-    font-size: var(--fs-label);
-    font-weight: 850;
-    letter-spacing: 0.12em;
+  color: var(--story-muted);
+  font-size: var(--fs-label);
+  font-weight: 850;
+  letter-spacing: 0.12em;
 }
 
 .shareHeader strong {
-    font-size: max(11px, calc(var(--u) * 3.4));
-    font-weight: 900;
-    font-variant-numeric: tabular-nums;
+  font-size: max(11px, calc(var(--u) * 3.4));
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
 }

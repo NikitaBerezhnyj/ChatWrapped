@@ -13,11 +13,7 @@ interface Props {
 
 export function TextPhrasesSlide({ slide, formatters }: Props) {
   return (
-    <SlideFrame
-      tone="text"
-      kicker="REPEATED PHRASES"
-      footnote="MESSAGES CONTAINING EACH PHRASE"
-    >
+    <SlideFrame tone="text" kicker="REPEATED PHRASES" footnote="MESSAGES CONTAINING EACH PHRASE">
       <Title lines={["The most", "repeated", "phrases."]} />
 
       <ol className={styles.list}>

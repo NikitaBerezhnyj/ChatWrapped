@@ -9,123 +9,123 @@
 /* DM Sans and Space Grotesk have no Cyrillic. Only Onest's Cyrillic subsets are
    declared: its full package also claims some emoji code points. */
 @font-face {
-    font-family: "Onest Variable";
-    font-style: normal;
-    font-display: swap;
-    font-weight: 100 900;
-    src: url("../node_modules/@fontsource-variable/onest/files/onest-cyrillic-wght-normal.woff2")
-        format("woff2-variations");
-    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  font-family: "Onest Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../node_modules/@fontsource-variable/onest/files/onest-cyrillic-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
 @font-face {
-    font-family: "Onest Variable";
-    font-style: normal;
-    font-display: swap;
-    font-weight: 100 900;
-    src: url("../node_modules/@fontsource-variable/onest/files/onest-cyrillic-ext-wght-normal.woff2")
-        format("woff2-variations");
-    unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+  font-family: "Onest Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../node_modules/@fontsource-variable/onest/files/onest-cyrillic-ext-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
 }
 
 :root {
-    color-scheme: dark;
-    caret-color: var(--color-accent);
+  color-scheme: dark;
+  caret-color: var(--color-accent);
 
-    --font-family: "DM Sans Variable", "Onest Variable", "Helvetica Neue", Arial, sans-serif;
-    --font-display: "Space Grotesk Variable", var(--font-family);
+  --font-family: "DM Sans Variable", "Onest Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Space Grotesk Variable", var(--font-family);
 
-    --color-background: #111113;
-    --color-surface: #1c1c20;
-    --color-text: #f8f7f4;
-    --color-muted: #a4a3aa;
-    --color-subtle: #85858c;
-    --color-accent: #d4ff43;
-    --color-accent-hover: #e2ff7d;
-    --color-error: #ff6c78;
-    --color-border: rgb(255 255 255 / 12%);
+  --color-background: #111113;
+  --color-surface: #1c1c20;
+  --color-text: #f8f7f4;
+  --color-muted: #a4a3aa;
+  --color-subtle: #85858c;
+  --color-accent: #d4ff43;
+  --color-accent-hover: #e2ff7d;
+  --color-error: #ff6c78;
+  --color-border: rgb(255 255 255 / 12%);
 
-    --text-label: 11px;
-    --text-action: 12px;
-    --text-small: 13px;
-    --text-body: 16px;
+  --text-label: 11px;
+  --text-action: 12px;
+  --text-small: 13px;
+  --text-body: 16px;
 
-    --space-1: 4px;
-    --space-2: 8px;
-    --space-3: 12px;
-    --space-4: 16px;
-    --space-5: 20px;
-    --space-6: 24px;
-    --space-8: 32px;
-    --space-10: 40px;
-    --space-12: 48px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
 
-    --radius-sm: 6px;
-    --radius-md: 12px;
-    --radius-lg: 18px;
-    --radius-full: 999px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-full: 999px;
 
-    --transition-fast: 140ms ease;
-    --transition-normal: 200ms ease;
-    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 140ms ease;
+  --transition-normal: 200ms ease;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 *,
 *::before,
 *::after {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 html {
-    min-width: 320px;
-    min-height: 100%;
-    font-family: var(--font-family);
-    font-synthesis: none;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+  min-width: 320px;
+  min-height: 100%;
+  font-family: var(--font-family);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-    min-height: 100vh;
-    margin: 0;
-    color: var(--color-text);
-    background: var(--color-background);
+  min-height: 100vh;
+  margin: 0;
+  color: var(--color-text);
+  background: var(--color-background);
 }
 
 h1,
 h2,
 h3 {
-    text-wrap: balance;
+  text-wrap: balance;
 }
 
 p,
 li {
-    text-wrap: pretty;
+  text-wrap: pretty;
 }
 
 button,
 input {
-    font: inherit;
+  font: inherit;
 }
 
 button {
-    color: inherit;
+  color: inherit;
 }
 
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 4px;
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
 }
 
 #root {
-    min-height: 100vh;
+  min-height: 100vh;
 }
 
 ::selection {
-    color: var(--color-background);
-    background: var(--color-accent);
+  color: var(--color-background);
+  background: var(--color-accent);
 }

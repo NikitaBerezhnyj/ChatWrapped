@@ -1,65 +1,65 @@
 .leading {
-    display: flex;
-    align-items: center;
-    gap: calc(var(--u) * 5);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 5);
 }
 
 .emoji {
-    font-size: calc(var(--u) * 24);
-    line-height: 1;
-    filter: drop-shadow(0 8px 16px rgb(0 0 0 / 18%));
+  font-size: calc(var(--u) * 24);
+  line-height: 1;
+  filter: drop-shadow(0 8px 16px rgb(0 0 0 / 18%));
 }
 
 .info {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-    gap: calc(var(--u) * 1.5);
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: calc(var(--u) * 1.5);
 }
 
 .info strong {
-    color: var(--tone-accent);
-    font-size: calc(var(--u) * 11);
-    font-weight: 950;
-    letter-spacing: -0.035em;
-    line-height: 1;
-    overflow-wrap: anywhere;
+  color: var(--tone-accent);
+  font-size: calc(var(--u) * 11);
+  font-weight: 950;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  overflow-wrap: anywhere;
 }
 
 .info span {
-    max-width: 30cqw;
-    color: var(--story-muted);
-    font-size: var(--fs-label);
-    font-weight: 850;
-    letter-spacing: 0.12em;
-    line-height: 1.5;
+  max-width: 30cqw;
+  color: var(--story-muted);
+  font-size: var(--fs-label);
+  font-weight: 850;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
 }
 
 .grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: calc(var(--u) * 4) calc(var(--u) * 3);
-    margin: 0;
-    padding: calc(var(--u) * 5) 0 0;
-    list-style: none;
-    border-top: 1px solid var(--story-decoration-border);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--u) * 4) calc(var(--u) * 3);
+  margin: 0;
+  padding: calc(var(--u) * 5) 0 0;
+  list-style: none;
+  border-top: 1px solid var(--story-decoration-border);
 }
 
 .item {
-    display: flex;
-    min-width: 0;
-    align-items: center;
-    gap: calc(var(--u) * 1.5);
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: calc(var(--u) * 1.5);
 }
 
 .gridEmoji {
-    font-size: calc(var(--u) * 7);
-    line-height: 1;
+  font-size: calc(var(--u) * 7);
+  line-height: 1;
 }
 
 .gridCount {
-    color: var(--story-muted);
-    font-size: var(--fs-label);
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
+  color: var(--story-muted);
+  font-size: var(--fs-label);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
 }

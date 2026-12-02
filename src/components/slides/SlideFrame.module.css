@@ -1,115 +1,115 @@
 .frame {
-    --fs-title: calc(var(--u) * 11);
-    --fs-hero: calc(var(--u) * 30);
-    --fs-label: max(11px, calc(var(--u) * 2.6));
-    --gap: calc(var(--u) * 7);
-    --tone-accent: var(--story-accent);
-    --fs-body: max(13px, calc(var(--u) * 3.4));
+  --fs-title: calc(var(--u) * 11);
+  --fs-hero: calc(var(--u) * 30);
+  --fs-label: max(11px, calc(var(--u) * 2.6));
+  --gap: calc(var(--u) * 7);
+  --tone-accent: var(--story-accent);
+  --fs-body: max(13px, calc(var(--u) * 3.4));
 
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    padding: calc(var(--u) * 20) calc(var(--u) * 7) calc(var(--u) * 14);
-    overflow: hidden;
-    color: var(--story-text);
-    background: var(--tone-bg);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: calc(var(--u) * 20) calc(var(--u) * 7) calc(var(--u) * 14);
+  overflow: hidden;
+  color: var(--story-text);
+  background: var(--tone-bg);
 }
 
 .frame[data-tone="cover"] {
-    --tone-bg: var(--slide-cover-background);
+  --tone-bg: var(--slide-cover-background);
 }
 
 .frame[data-tone="overview"] {
-    --tone-bg: var(--slide-overview-background);
-    --tone-accent: var(--story-text);
+  --tone-bg: var(--slide-overview-background);
+  --tone-accent: var(--story-text);
 }
 
 .frame[data-tone="duration"] {
-    --tone-bg: var(--slide-duration-background);
-    --tone-accent: var(--slide-duration-accent);
+  --tone-bg: var(--slide-duration-background);
+  --tone-accent: var(--slide-duration-accent);
 }
 
 .frame[data-tone="pace"] {
-    --tone-bg: var(--slide-pace-background);
-    --tone-accent: var(--slide-pace-accent);
+  --tone-bg: var(--slide-pace-background);
+  --tone-accent: var(--slide-pace-accent);
 }
 
 .frame[data-tone="activity"] {
-    --tone-bg: var(--slide-activity-background);
+  --tone-bg: var(--slide-activity-background);
 }
 
 .frame[data-tone="participants"] {
-    --tone-bg: var(--slide-participants-background);
+  --tone-bg: var(--slide-participants-background);
 }
 
 .frame[data-tone="text"] {
-    --tone-bg: var(--slide-text-background);
+  --tone-bg: var(--slide-text-background);
 }
 
 .frame[data-tone="conversations"] {
-    --tone-bg: var(--slide-conversations-background);
-    --tone-accent: var(--slide-conversations-accent);
+  --tone-bg: var(--slide-conversations-background);
+  --tone-accent: var(--slide-conversations-accent);
 }
 
 .frame[data-tone="achievements"] {
-    --tone-bg: var(--slide-achievements-background);
-    --tone-accent: var(--slide-achievements-accent);
+  --tone-bg: var(--slide-achievements-background);
+  --tone-accent: var(--slide-achievements-accent);
 }
 
 .frame[data-tone="finale"] {
-    --tone-bg: var(--slide-finale-background);
+  --tone-bg: var(--slide-finale-background);
 }
 
 .body {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 0;
-    gap: var(--gap);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+  gap: var(--gap);
 }
 
 .kicker,
 .footnote {
-    color: var(--story-muted);
-    font-size: var(--fs-label);
-    font-weight: 800;
-    line-height: 1.5;
-    text-transform: uppercase;
+  color: var(--story-muted);
+  font-size: var(--fs-label);
+  font-weight: 800;
+  line-height: 1.5;
+  text-transform: uppercase;
 }
 
 .kicker {
-    margin-bottom: calc(var(--u) * 5);
-    letter-spacing: 0.18em;
+  margin-bottom: calc(var(--u) * 5);
+  letter-spacing: 0.18em;
 }
 
 .footnote {
-    padding-top: calc(var(--u) * 6);
-    letter-spacing: 0.1em;
+  padding-top: calc(var(--u) * 6);
+  letter-spacing: 0.1em;
 }
 /* The background cuts so the colour change reads as the page turn; the content
    arrives from the side the viewer moved towards (--enter-from: 1 or -1). */
 .frame > * {
-    animation: arrive 420ms var(--ease-out-expo) both;
+  animation: arrive 420ms var(--ease-out-expo) both;
 }
 
 @keyframes arrive {
-    from {
-        opacity: 0;
-        transform: translateX(calc(var(--enter-from, 1) * var(--u) * 6));
-    }
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--enter-from, 1) * var(--u) * 6));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .frame > * {
-        animation: fade 200ms ease-out both;
-    }
+  .frame > * {
+    animation: fade 200ms ease-out both;
+  }
 }
 
 @keyframes fade {
-    from {
-        opacity: 0;
-    }
+  from {
+    opacity: 0;
+  }
 }

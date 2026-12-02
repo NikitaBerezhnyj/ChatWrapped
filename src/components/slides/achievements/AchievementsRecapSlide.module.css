@@ -1,73 +1,73 @@
 .grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: calc(var(--u) * 2.5);
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--u) * 2.5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .item {
-    display: flex;
-    align-items: center;
-    gap: calc(var(--u) * 2.5);
-    min-width: 0;
-    min-height: calc(var(--u) * 13);
-    padding: calc(var(--u) * 2.5);
-    border: 1px solid var(--story-border);
-    border-radius: calc(var(--u) * 3);
-    background: var(--story-decoration-fill);
-    animation: enter 400ms var(--ease-out-expo) both;
-    animation-delay: calc(var(--index) * 45ms);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 2.5);
+  min-width: 0;
+  min-height: calc(var(--u) * 13);
+  padding: calc(var(--u) * 2.5);
+  border: 1px solid var(--story-border);
+  border-radius: calc(var(--u) * 3);
+  background: var(--story-decoration-fill);
+  animation: enter 400ms var(--ease-out-expo) both;
+  animation-delay: calc(var(--index) * 45ms);
 }
 
 .icon {
-    display: grid;
-    flex: none;
-    width: calc(var(--u) * 8);
-    height: calc(var(--u) * 8);
-    place-items: center;
-    border-radius: 50%;
-    background: var(--tone-accent);
-    color: var(--tone-bg);
-    font-size: calc(var(--u) * 4);
+  display: grid;
+  flex: none;
+  width: calc(var(--u) * 8);
+  height: calc(var(--u) * 8);
+  place-items: center;
+  border-radius: 50%;
+  background: var(--tone-accent);
+  color: var(--tone-bg);
+  font-size: calc(var(--u) * 4);
 }
 
 .name {
-    min-width: 0;
-    font-size: var(--fs-label);
-    font-weight: 800;
-    line-height: 1.3;
-    overflow-wrap: anywhere;
+  min-width: 0;
+  font-size: var(--fs-label);
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
 }
 
 .more {
-    margin: 0;
-    color: var(--story-muted);
-    font-size: var(--fs-label);
-    font-weight: 800;
-    letter-spacing: 0.12em;
+  margin: 0;
+  color: var(--story-muted);
+  font-size: var(--fs-label);
+  font-weight: 800;
+  letter-spacing: 0.12em;
 }
 
 @keyframes enter {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-    .item {
-        animation-name: fade;
-    }
+  .item {
+    animation-name: fade;
+  }
 }
 
 @keyframes fade {
-    from {
-        opacity: 0;
-    }
+  from {
+    opacity: 0;
+  }
 }

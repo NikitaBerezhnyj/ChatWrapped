@@ -1,285 +1,285 @@
 .viewer {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-    padding: var(--space-6);
-    color: var(--story-text);
-    background: var(--story-backdrop);
-    font-family: var(--font-family);
-    touch-action: pan-y pinch-zoom;
-    -webkit-touch-callout: none;
-    user-select: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: var(--space-6);
+  color: var(--story-text);
+  background: var(--story-backdrop);
+  font-family: var(--font-family);
+  touch-action: pan-y pinch-zoom;
+  -webkit-touch-callout: none;
+  user-select: none;
 }
 
 .story {
-    position: relative;
-    display: flex;
-    flex: none;
-    flex-direction: column;
-    width: min(100%, 430px, calc((100dvh - 48px) * 9 / 16));
-    aspect-ratio: 9 / 16;
-    max-height: calc(100dvh - 48px);
-    overflow: hidden;
-    isolation: isolate;
-    background: var(--story-background);
-    border-radius: var(--radius-md);
-    box-shadow: 0 24px 80px rgb(0 0 0 / 45%);
-    container-type: size;
-    --u: min(1cqw, calc(1cqh * 9 / 16));
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: min(100%, 430px, calc((100dvh - 48px) * 9 / 16));
+  aspect-ratio: 9 / 16;
+  max-height: calc(100dvh - 48px);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--story-background);
+  border-radius: var(--radius-md);
+  box-shadow: 0 24px 80px rgb(0 0 0 / 45%);
+  container-type: size;
+  --u: min(1cqw, calc(1cqh * 9 / 16));
 }
 
 .progress {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    left: 12px;
-    z-index: 20;
-    display: flex;
-    gap: 4px;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  left: 12px;
+  z-index: 20;
+  display: flex;
+  gap: 4px;
 }
 
 .progressTrack {
-    flex: 1;
-    height: 3px;
-    overflow: hidden;
-    background: var(--story-progress-track);
-    border-radius: var(--radius-full);
+  flex: 1;
+  height: 3px;
+  overflow: hidden;
+  background: var(--story-progress-track);
+  border-radius: var(--radius-full);
 }
 
 .progressFill {
-    height: 100%;
-    background: var(--story-progress-fill);
-    transform: scaleX(0);
-    transform-origin: left center;
+  height: 100%;
+  background: var(--story-progress-fill);
+  transform: scaleX(0);
+  transform-origin: left center;
 }
 
 .progressFill[data-state="done"] {
-    transform: scaleX(1);
+  transform: scaleX(1);
 }
 
 /* The animation is the slide timer: animationend advances the story. */
 .progressFill[data-state="playing"] {
-    animation: progress-fill 8s linear forwards;
+  animation: progress-fill 8s linear forwards;
 }
 
 .progress[data-paused] .progressFill {
-    animation-play-state: paused;
+  animation-play-state: paused;
 }
 
 @keyframes progress-fill {
-    to {
-        transform: scaleX(1);
-    }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 @media (forced-colors: active) {
-    .progressTrack {
-        height: 5px;
-        border: 1px solid CanvasText;
-    }
+  .progressTrack {
+    height: 5px;
+    border: 1px solid CanvasText;
+  }
 
-    .progressFill {
-        background: Highlight;
-        forced-color-adjust: none;
-    }
+  .progressFill {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
 }
 
 .header {
-    position: absolute;
-    top: 26px;
-    right: 16px;
-    left: 16px;
-    z-index: 30;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    pointer-events: none;
+  position: absolute;
+  top: 26px;
+  right: 16px;
+  left: 16px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
 }
 
 .brand {
-    color: var(--story-brand);
-    font-size: var(--text-label);
-    font-weight: 800;
-    letter-spacing: 0.16em;
-    pointer-events: auto;
+  color: var(--story-brand);
+  font-size: var(--text-label);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  pointer-events: auto;
 }
 
 .headerActions {
-    display: flex;
-    gap: var(--space-3);
-    pointer-events: auto;
+  display: flex;
+  gap: var(--space-3);
+  pointer-events: auto;
 }
 
 .iconButton {
-    position: relative;
-    display: grid;
-    width: 34px;
-    height: 34px;
-    place-items: center;
-    padding: 0;
-    color: var(--story-text);
-    background: var(--story-overlay);
-    border: 1px solid var(--story-border);
-    border-radius: 50%;
-    font-size: 18px;
-    cursor: pointer;
-    transition:
-        background var(--transition-fast),
-        transform var(--transition-fast);
+  position: relative;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  padding: 0;
+  color: var(--story-text);
+  background: var(--story-overlay);
+  border: 1px solid var(--story-border);
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    transform var(--transition-fast);
 }
 
 /* The circle stays 34px; the tap area around it is 44px. */
 .iconButton::before {
-    position: absolute;
-    inset: -6px;
-    content: "";
+  position: absolute;
+  inset: -6px;
+  content: "";
 }
 
 .iconButton:hover:not(:disabled) {
-    background: var(--story-overlay-hover);
+  background: var(--story-overlay-hover);
 }
 
 .iconButton:active:not(:disabled) {
-    transform: scale(0.92);
+  transform: scale(0.92);
 }
 
 .iconButton:disabled {
-    opacity: 0.35;
-    cursor: default;
+  opacity: 0.35;
+  cursor: default;
 }
 
 .slideViewport {
-    position: relative;
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow: hidden;
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .footer {
-    position: absolute;
-    right: 16px;
-    bottom: 14px;
-    left: 16px;
-    z-index: 20;
-    display: flex;
-    justify-content: space-between;
-    color: var(--story-footer);
-    font-size: var(--text-label);
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    pointer-events: none;
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  left: 16px;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  color: var(--story-footer);
+  font-size: var(--text-label);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  pointer-events: none;
 }
 
 .srOnly {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .pausedIndicator {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    z-index: 25;
-    padding: 10px 16px;
-    color: var(--story-text);
-    background: var(--story-overlay-strong);
-    border: 1px solid var(--story-border-subtle);
-    border-radius: var(--radius-full);
-    font-size: var(--text-label);
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    transform: translate(-50%, -50%);
-    pointer-events: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 25;
+  padding: 10px 16px;
+  color: var(--story-text);
+  background: var(--story-overlay-strong);
+  border: 1px solid var(--story-border-subtle);
+  border-radius: var(--radius-full);
+  font-size: var(--text-label);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
 .navigation {
-    position: absolute;
-    inset: 0;
-    z-index: 5;
-    display: flex;
-    pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  pointer-events: none;
 }
 
 .navigationZone {
-    width: 50%;
-    height: 100%;
-    padding: 0;
-    background: transparent;
-    border: 0;
-    cursor: pointer;
-    pointer-events: auto;
-    -webkit-tap-highlight-color: transparent;
+  width: 50%;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .navigationZone:focus-visible {
-    outline: 2px solid var(--story-text);
-    outline-offset: -8px;
-    border-radius: var(--radius-md);
+  outline: 2px solid var(--story-text);
+  outline-offset: -8px;
+  border-radius: var(--radius-md);
 }
 
 @media (max-width: 600px) {
-    .viewer {
-        padding: 0;
-    }
+  .viewer {
+    padding: 0;
+  }
 
-    .story {
-        width: 100%;
-        height: 100%;
-        max-height: none;
-        aspect-ratio: auto;
-        border-radius: 0;
-        box-shadow: none;
-    }
+  .story {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    aspect-ratio: auto;
+    border-radius: 0;
+    box-shadow: none;
+  }
 
-    .header {
-        top: 24px;
-        right: 14px;
-        left: 14px;
-    }
+  .header {
+    top: 24px;
+    right: 14px;
+    left: 14px;
+  }
 
-    .progress {
-        top: 9px;
-        right: 9px;
-        left: 9px;
-    }
+  .progress {
+    top: 9px;
+    right: 9px;
+    left: 9px;
+  }
 
-    .footer {
-        right: 14px;
-        bottom: 12px;
-        left: 14px;
-    }
+  .footer {
+    right: 14px;
+    bottom: 12px;
+    left: 14px;
+  }
 }
 
 .spinner {
-    animation: spin 1s linear infinite;
+  animation: spin 1s linear infinite;
 }
 
 @keyframes spin {
-    to {
-        transform: rotate(360deg);
-    }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes pulse {
-    50% {
-        opacity: 0.35;
-    }
+  50% {
+    opacity: 0.35;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .spinner {
-        animation: pulse 1.4s ease-in-out infinite;
-    }
+  .spinner {
+    animation: pulse 1.4s ease-in-out infinite;
+  }
 
-    .iconButton:active:not(:disabled) {
-        transform: none;
-    }
+  .iconButton:active:not(:disabled) {
+    transform: none;
+  }
 }

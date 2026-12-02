@@ -1,64 +1,64 @@
 .list {
-    display: flex;
-    flex-direction: column;
-    gap: calc(var(--u) * 4);
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .item {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-    gap: calc(var(--u) * 1.5);
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: calc(var(--u) * 1.5);
 }
 
 .row {
-    display: flex;
-    align-items: baseline;
-    gap: calc(var(--u) * 2.5);
-    min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--u) * 2.5);
+  min-width: 0;
 }
 
 .rank {
-    flex: none;
-    width: calc(var(--u) * 5);
-    color: var(--story-muted);
-    font-size: var(--fs-label);
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
+  flex: none;
+  width: calc(var(--u) * 5);
+  color: var(--story-muted);
+  font-size: var(--fs-label);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
 }
 
 .name {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    font-size: calc(var(--u) * 3.6);
-    font-weight: 850;
-    letter-spacing: -0.025em;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: calc(var(--u) * 3.6);
+  font-weight: 850;
+  letter-spacing: -0.025em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .share {
-    flex: none;
-    color: var(--tone-accent);
-    font-size: max(11px, calc(var(--u) * 3));
-    font-weight: 850;
-    font-variant-numeric: tabular-nums;
+  flex: none;
+  color: var(--tone-accent);
+  font-size: max(11px, calc(var(--u) * 3));
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
 }
 
 .count {
-    color: var(--story-muted);
-    font-size: var(--fs-label);
-    font-weight: 650;
+  color: var(--story-muted);
+  font-size: var(--fs-label);
+  font-weight: 650;
 }
 
 .more {
-    margin: 0;
-    color: var(--story-muted);
-    font-size: var(--fs-label);
-    font-weight: 800;
-    letter-spacing: 0.12em;
+  margin: 0;
+  color: var(--story-muted);
+  font-size: var(--fs-label);
+  font-weight: 800;
+  letter-spacing: 0.12em;
 }

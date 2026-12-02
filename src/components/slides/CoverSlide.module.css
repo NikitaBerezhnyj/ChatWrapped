@@ -1,49 +1,49 @@
 .graphic {
-    position: absolute;
-    right: calc(var(--u) * -23);
-    bottom: calc(var(--u) * 9);
-    width: calc(var(--u) * 60);
-    height: calc(var(--u) * 60);
-    border: 1px solid var(--story-decoration-border);
-    border-radius: 50%;
-    pointer-events: none;
+  position: absolute;
+  right: calc(var(--u) * -23);
+  bottom: calc(var(--u) * 9);
+  width: calc(var(--u) * 60);
+  height: calc(var(--u) * 60);
+  border: 1px solid var(--story-decoration-border);
+  border-radius: 50%;
+  pointer-events: none;
 }
 
 .graphic span {
-    position: absolute;
-    inset: calc(var(--u) * 5);
-    border: 1px solid var(--story-decoration-border);
-    border-radius: 50%;
+  position: absolute;
+  inset: calc(var(--u) * 5);
+  border: 1px solid var(--story-decoration-border);
+  border-radius: 50%;
 }
 
 .graphic span:nth-child(2) {
-    inset: calc(var(--u) * 11);
+  inset: calc(var(--u) * 11);
 }
 
 .graphic span:nth-child(3) {
-    inset: calc(var(--u) * 17);
-    background: var(--story-decoration-fill);
+  inset: calc(var(--u) * 17);
+  background: var(--story-decoration-fill);
 }
 
 .details {
-    position: relative;
-    display: flex;
-    flex-wrap: wrap;
-    gap: calc(var(--u) * 2) calc(var(--u) * 4);
-    color: var(--story-muted);
-    font-size: max(11px, calc(var(--u) * 3));
-    font-weight: 650;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 2) calc(var(--u) * 4);
+  color: var(--story-muted);
+  font-size: max(11px, calc(var(--u) * 3));
+  font-weight: 650;
 }
 
 .details h1 {
-    flex-basis: 100%;
-    margin: 0;
-    color: var(--story-text);
-    font-size: calc(var(--u) * 4.2);
-    font-weight: 800;
-    overflow-wrap: anywhere;
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--story-text);
+  font-size: calc(var(--u) * 4.2);
+  font-weight: 800;
+  overflow-wrap: anywhere;
 }
 
 .details p {
-    margin: 0;
+  margin: 0;
 }

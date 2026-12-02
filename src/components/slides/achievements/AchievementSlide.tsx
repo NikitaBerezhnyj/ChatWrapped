@@ -25,10 +25,7 @@ export function AchievementSlide({ slide }: Props) {
   const { achievement, holders } = slide;
 
   return (
-    <SlideFrame
-      tone="achievements"
-      kicker="ACHIEVEMENT UNLOCKED"
-    >
+    <SlideFrame tone="achievements" kicker="ACHIEVEMENT UNLOCKED">
       <div className={styles.emblem} aria-hidden="true">
         <span className={styles.emblemInner}>
           <AchievementIcon name={achievement.icon} />

@@ -1,131 +1,131 @@
 .content {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    max-width: 520px;
-    margin: 0 auto;
-    padding: 30px 0 60px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 30px 0 60px;
 }
 
 .back,
 .textButton {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 0;
-    color: var(--color-accent);
-    background: none;
-    border: 0;
-    font-size: var(--text-action);
-    font-weight: 800;
-    letter-spacing: 1.8px;
-    cursor: pointer;
-    transition: color var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  color: var(--color-accent);
+  background: none;
+  border: 0;
+  font-size: var(--text-action);
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  cursor: pointer;
+  transition: color var(--transition-fast);
 }
 
 .back {
-    align-self: flex-start;
-    margin-bottom: 48px;
-    color: var(--color-subtle);
+  align-self: flex-start;
+  margin-bottom: 48px;
+  color: var(--color-subtle);
 }
 
 .back:hover {
-    color: var(--color-text);
+  color: var(--color-text);
 }
 
 .textButton:hover {
-    color: var(--color-accent-hover);
+  color: var(--color-accent-hover);
 }
 
 .toolbar {
-    display: flex;
-    gap: 20px;
-    margin-top: 32px;
+  display: flex;
+  gap: 20px;
+  margin-top: 32px;
 }
 
 .fields {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 20px;
 }
 
 .field {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-    gap: 8px;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .fieldLabel {
-    overflow: hidden;
-    color: var(--color-subtle);
-    font-size: var(--text-label);
-    font-weight: 700;
-    letter-spacing: 1.8px;
-    text-overflow: ellipsis;
-    text-transform: uppercase;
-    white-space: nowrap;
+  overflow: hidden;
+  color: var(--color-subtle);
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .input {
-    width: 100%;
-    padding: 14px 16px;
-    color: var(--color-text);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    font-size: var(--text-body);
+  width: 100%;
+  padding: 14px 16px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-size: var(--text-body);
 }
 
 .note {
-    margin: 12px 0 0;
-    color: var(--color-subtle);
-    font-size: var(--text-small);
-    line-height: 1.6;
+  margin: 12px 0 0;
+  color: var(--color-subtle);
+  font-size: var(--text-small);
+  line-height: 1.6;
 }
 
 .checkbox {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    margin-top: 28px;
-    cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 28px;
+  cursor: pointer;
 }
 
 .checkbox input {
-    flex: none;
-    width: 18px;
-    height: 18px;
-    margin: 1px 0 0;
-    accent-color: var(--color-accent);
-    cursor: pointer;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
 }
 
 .checkboxText {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-size: 14px;
-    font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .checkboxHint {
-    color: var(--color-subtle);
-    font-size: var(--text-small);
-    font-weight: 400;
-    line-height: 1.6;
+  color: var(--color-subtle);
+  font-size: var(--text-small);
+  font-weight: 400;
+  line-height: 1.6;
 }
 
 .startButton {
-    margin-top: 32px;
+  margin-top: 32px;
 }
 
 @media (max-width: 480px) {
-    .content {
-        padding-top: 22px;
-    }
+  .content {
+    padding-top: 22px;
+  }
 
-    .back {
-        margin-bottom: 36px;
-    }
+  .back {
+    margin-bottom: 36px;
+  }
 }
