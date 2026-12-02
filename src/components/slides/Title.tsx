@@ -5,11 +5,12 @@ interface Props {
   display?: boolean;
   outlineLine?: number;
   clamped?: boolean;
+  as?: "h2" | "p";
 }
 
-export function Title({ lines, display, outlineLine, clamped }: Props) {
+export function Title({ lines, display, outlineLine, clamped, as: Tag = "h2" }: Props) {
   return (
-    <h2
+    <Tag
       className={styles.title}
       data-display={display || undefined}
       data-clamped={clamped || undefined}
@@ -19,6 +20,6 @@ export function Title({ lines, display, outlineLine, clamped }: Props) {
           {line}
         </span>
       ))}
-    </h2>
+    </Tag>
   );
 }

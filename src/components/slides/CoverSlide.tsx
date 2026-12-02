@@ -22,7 +22,7 @@ export function CoverSlide({ slide, formatters, onNext }: Props) {
         <span />
       </div>
 
-      <Title display lines={["Every", "message.", "Every moment."]} outlineLine={1} />
+      <Title as="p" display lines={["Every", "message.", "Every moment."]} outlineLine={1} />
 
       <div className={styles.details}>
         <h1>{slide.chatTitle}</h1>

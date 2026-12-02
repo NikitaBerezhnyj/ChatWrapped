@@ -125,7 +125,7 @@ function StoryPage({ presentation, theme, onClose }: StoryPageProps) {
 
     announcedIndexRef.current = activeIndex;
 
-    const titleText = getTitleText(viewportRef.current?.querySelector("h2"));
+    const titleText = getTitleText(viewportRef.current?.querySelector("h1, h2"));
 
     setAnnouncement(`Slide ${activeIndex + 1} of ${slides.length}. ${titleText}`.trim());
   }, [activeIndex, slides.length]);
