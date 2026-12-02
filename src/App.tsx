@@ -8,7 +8,7 @@ import {
   type PresentationNames
 } from "./core/presentation";
 import { useTheme } from "./hooks/useTheme";
-import { buildPresentation, importChat, type ImportedChat } from "./lib/chat-worker";
+import { buildPresentation, discardChat, importChat, type ImportedChat } from "./lib/chat-worker";
 import CustomizePage from "./pages/CustomizePage";
 import HomePage from "./pages/HomePage";
 import StoryPage from "./pages/StoryPage";
@@ -44,7 +44,7 @@ function App() {
     }
 
     runTask(async () => {
-      const prepared = await buildPresentation(imported.chat, period);
+      const prepared = await buildPresentation(period);
       const namedData = applyNames(prepared.data, names);
 
       setPresentation({
@@ -55,11 +55,13 @@ function App() {
   }
 
   function handleBack() {
+    discardChat();
     setImported(null);
     setError(null);
   }
 
   function handleCloseStory() {
+    discardChat();
     setPresentation(null);
     setImported(null);
   }

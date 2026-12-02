@@ -17,24 +17,30 @@ export interface ImportedChat {
   periods: AvailablePeriods;
 }
 
-export type ChatWorkerRequest =
-  { type: "import"; file: File } | { type: "build"; chat: ChatData; period: Period };
+export type ChatWorkerRequest = { type: "import"; file: File } | { type: "build"; period: Period };
 
 export type ChatWorkerResponse =
   { type: "success"; result: ImportedChat | PresentationData } | { type: "error"; message: string };
 
 const presentationService = new LocalPresentationService();
 
+// The parsed chat stays here so building a story never copies it across threads.
+let importedChat: ChatData | null = null;
+
 async function handleRequest(request: ChatWorkerRequest): Promise<ImportedChat | PresentationData> {
   const { timezone } = DEFAULT_PRESENTATION_FORMATTING_OPTIONS;
 
   if (request.type === "import") {
-    const chat = parseChatExport(await request.file.text());
+    importedChat = parseChatExport(await request.file.text());
 
-    return { chat, periods: getAvailablePeriods(chat, timezone) };
+    return { chat: importedChat, periods: getAvailablePeriods(importedChat, timezone) };
   }
 
-  const chat = filterChatByPeriod(request.chat, request.period, timezone);
+  if (!importedChat) {
+    throw new Error("Import a chat first.");
+  }
+
+  const chat = filterChatByPeriod(importedChat, request.period, timezone);
   const { data } = await presentationService.prepare(chat, { timezone });
 
   return data;
