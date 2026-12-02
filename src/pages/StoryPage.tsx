@@ -1,5 +1,5 @@
 import { Download, Loader, Pause, Play, Share2, X } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { type CSSProperties, useCallback, useEffect, useRef, useState } from "react";
 import { Notice } from "../components/Notice";
 import { SlideRenderer } from "../components/SlideRenderer";
 import type { PreparedPresentation } from "../core/presentation";
@@ -38,6 +38,7 @@ function StoryPage({ presentation, theme, onClose }: StoryPageProps) {
   const shareLabel = canShare ? "Share this slide" : "Save this slide as an image";
 
   const [activeIndex, setActiveIndex] = useState(0);
+  const [enterFrom, setEnterFrom] = useState(1);
   const [isPaused, setIsPaused] = useState(false);
   const [hasStarted, setHasStarted] = useState(false);
   const [announcement, setAnnouncement] = useState("");
@@ -59,10 +60,11 @@ function StoryPage({ presentation, theme, onClose }: StoryPageProps) {
       }
 
       setIsPaused(false);
+      setEnterFrom(index < activeIndex ? -1 : 1);
       setActiveIndex(index);
       setHasStarted(index > 0);
     },
-    [slides.length]
+    [activeIndex, slides.length]
   );
 
   const next = useCallback(() => {
@@ -303,7 +305,12 @@ function StoryPage({ presentation, theme, onClose }: StoryPageProps) {
             </div>
           </header>
 
-          <div className={styles.slideViewport} key={activeSlide.id} ref={viewportRef}>
+          <div
+            className={styles.slideViewport}
+            key={activeSlide.id}
+            ref={viewportRef}
+            style={{ "--enter-from": enterFrom } as CSSProperties}
+          >
             <SlideRenderer
               slide={activeSlide}
               formatters={formatters}

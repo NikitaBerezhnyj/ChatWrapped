@@ -42,6 +42,7 @@
 
     --transition-fast: 140ms ease;
     --transition-normal: 200ms ease;
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 *,

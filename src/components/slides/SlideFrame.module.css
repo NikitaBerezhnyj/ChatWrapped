@@ -89,3 +89,27 @@
     padding-top: calc(var(--u) * 6);
     letter-spacing: 0.1em;
 }
+/* The background cuts so the colour change reads as the page turn; the content
+   arrives from the side the viewer moved towards (--enter-from: 1 or -1). */
+.frame > * {
+    animation: arrive 420ms var(--ease-out-expo) both;
+}
+
+@keyframes arrive {
+    from {
+        opacity: 0;
+        transform: translateX(calc(var(--enter-from, 1) * var(--u) * 6));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .frame > * {
+        animation: fade 200ms ease-out both;
+    }
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+    }
+}
