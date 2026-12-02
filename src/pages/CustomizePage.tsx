@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useMemo, useState, type FormEvent } from "react";
 import { Button } from "../components/Button";
+import { ErrorMessage } from "../components/ErrorMessage";
 import { Page } from "../components/Page";
 import { PageIntro } from "../components/PageIntro";
 import { PeriodPicker } from "../components/PeriodPicker";
@@ -152,11 +153,7 @@ function CustomizePage({
             </span>
           </label>
 
-          {error && (
-            <p className={styles.error} role="alert">
-              {error}
-            </p>
-          )}
+          {error && <ErrorMessage message={error} />}
 
           <Button className={styles.startButton} type="submit" disabled={isLoading}>
             <span>{isLoading ? "ANALYZING..." : "START STORY"}</span>

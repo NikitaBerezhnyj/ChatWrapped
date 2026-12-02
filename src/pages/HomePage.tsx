@@ -1,6 +1,7 @@
 import { ArrowUpRight, CircleHelp } from "lucide-react";
 import { useRef, useState, type ChangeEvent } from "react";
 import { Button } from "../components/Button";
+import { ErrorMessage } from "../components/ErrorMessage";
 import { ExportGuideModal } from "../components/ExportGuideModal";
 import { Page } from "../components/Page";
 import { PageIntro } from "../components/PageIntro";
@@ -79,12 +80,7 @@ function HomePage({ isLoading, error, onImport }: HomePageProps) {
               </p>
             )}
 
-            {error && (
-              <div className={styles.importError} role="alert">
-                <strong>Something went wrong</strong>
-                <p>{error}</p>
-              </div>
-            )}
+            {error && <ErrorMessage message={error} />}
 
             <div className={styles.privacyNote}>
               <span className={styles.privacyDot} />

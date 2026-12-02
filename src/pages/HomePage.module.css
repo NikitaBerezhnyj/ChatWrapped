@@ -63,27 +63,6 @@
   font-size: var(--text-small);
 }
 
-.importError {
-  max-width: 420px;
-  margin-top: 20px;
-  padding: 14px 16px;
-  border-left: 3px solid var(--color-error);
-  color: #ff9ba3;
-  background: rgb(255 108 120 / 8%);
-}
-
-.importError strong {
-  font-size: var(--text-small);
-}
-
-.importError p {
-  margin: 6px 0 0;
-  color: #d6a3a7;
-  font-size: var(--text-small);
-  line-height: 1.6;
-  overflow-wrap: anywhere;
-}
-
 .privacyNote {
   display: flex;
   align-items: center;

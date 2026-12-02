@@ -120,12 +120,6 @@
     margin-top: 32px;
 }
 
-.error {
-    margin: 16px 0 0;
-    color: var(--color-accent);
-    font-size: var(--text-small);
-}
-
 @media (max-width: 480px) {
     .content {
         padding-top: 22px;
