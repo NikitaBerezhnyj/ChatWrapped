@@ -8,7 +8,6 @@ import type { ThemeId } from "../themes/themes";
 
 const SNAPSHOT_PIXEL_RATIO = 2;
 const NOTICE_DURATION = 4_000;
-const NOTICE_WITH_ACTION_DURATION = 8_000;
 
 export function useSlideShare(formatters: PreparedPresentation["formatters"], theme: ThemeId) {
   const [isSharing, setIsSharing] = useState(false);
@@ -20,12 +19,12 @@ export function useSlideShare(formatters: PreparedPresentation["formatters"], th
   }, []);
 
   useEffect(() => {
-    if (!notice) {
+    // A notice with an action waits for the user: a timeout would take the action away.
+    if (!notice || notice.action) {
       return;
     }
 
-    const duration = notice.action ? NOTICE_WITH_ACTION_DURATION : NOTICE_DURATION;
-    const timer = window.setTimeout(() => setNotice(null), duration);
+    const timer = window.setTimeout(() => setNotice(null), NOTICE_DURATION);
 
     return () => window.clearTimeout(timer);
   }, [notice]);
@@ -76,5 +75,7 @@ export function useSlideShare(formatters: PreparedPresentation["formatters"], th
     [canShare, formatters, shareAgain, theme]
   );
 
-  return { canShare, isSharing, notice, share };
+  const dismissNotice = useCallback(() => setNotice(null), []);
+
+  return { canShare, isSharing, notice, share, dismissNotice };
 }

@@ -11,7 +11,7 @@ export function Notice({ message, action }: NoticeProps) {
       <span>{message}</span>
 
       {action && (
-        <button className={styles.action} type="button" onClick={action.onClick}>
+        <button className={styles.action} type="button" onClick={action.onClick} autoFocus>
           {action.label}
         </button>
       )}

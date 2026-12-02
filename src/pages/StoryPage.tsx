@@ -33,7 +33,7 @@ function StoryPage({ presentation, theme, onClose }: StoryPageProps) {
   const { slides } = presentation.data;
   const { formatters } = presentation;
 
-  const { canShare, isSharing, notice, share } = useSlideShare(formatters, theme);
+  const { canShare, isSharing, notice, share, dismissNotice } = useSlideShare(formatters, theme);
 
   const shareLabel = canShare ? "Share this slide" : "Save this slide as an image";
 
@@ -121,6 +121,8 @@ function StoryPage({ presentation, theme, onClose }: StoryPageProps) {
 
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [next, previous, togglePause, onClose]);
+
+  useEffect(dismissNotice, [activeIndex, dismissNotice]);
 
   // Runs on open and after every slide change: the button that had focus may be gone.
   useEffect(() => {
