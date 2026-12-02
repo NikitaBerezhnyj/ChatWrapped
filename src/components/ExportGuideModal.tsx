@@ -54,8 +54,8 @@ export function ExportGuideModal({ onClose }: Props) {
           Open the chat in <strong>Telegram Desktop</strong>.
         </li>
         <li>
-          Open the menu <EllipsisVertical size={16} role="img" aria-label="with three dots" /> and choose{" "}
-          <strong>Export chat history</strong>.
+          Open the menu <EllipsisVertical size={16} role="img" aria-label="with three dots" /> and
+          choose <strong>Export chat history</strong>.
         </li>
         <li>
           Set the format to <strong>Machine-readable JSON</strong>. Media files are not needed, so
