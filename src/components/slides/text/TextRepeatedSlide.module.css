@@ -6,7 +6,7 @@
     color: var(--tone-accent);
     font-size: calc(var(--u) * 7);
     font-weight: 900;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.03em;
     line-height: 1.2;
     overflow-wrap: anywhere;
     -webkit-box-orient: vertical;
@@ -25,7 +25,7 @@
 .count strong {
     font-size: calc(var(--u) * 15);
     font-weight: 950;
-    letter-spacing: -0.075em;
+    letter-spacing: -0.04em;
     line-height: 1;
 }
 

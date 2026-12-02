@@ -3,7 +3,7 @@
     margin: 0;
     font-size: var(--fs-title);
     font-weight: 900;
-    letter-spacing: -0.065em;
+    letter-spacing: -0.035em;
     line-height: 0.98;
     overflow-wrap: anywhere;
     text-wrap: balance;
@@ -16,7 +16,7 @@
 .title[data-display] {
     font-size: calc(var(--u) * 15);
     font-weight: 950;
-    letter-spacing: -0.08em;
+    letter-spacing: -0.04em;
     line-height: 0.88;
     text-transform: uppercase;
 }

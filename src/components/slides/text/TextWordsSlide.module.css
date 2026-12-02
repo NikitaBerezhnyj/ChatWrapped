@@ -15,7 +15,7 @@
     min-width: 0;
     color: var(--story-text);
     font-weight: 900;
-    letter-spacing: -0.065em;
+    letter-spacing: -0.035em;
     line-height: 1.1;
     overflow-wrap: anywhere;
 }

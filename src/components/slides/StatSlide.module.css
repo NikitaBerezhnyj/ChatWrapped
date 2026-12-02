@@ -2,7 +2,7 @@
     margin: 0;
     font-size: var(--fs-title);
     font-weight: 900;
-    letter-spacing: -0.065em;
+    letter-spacing: -0.035em;
     line-height: 0.98;
     text-wrap: balance;
 }
@@ -27,13 +27,13 @@
 
 .hero[data-size="lg"] .value {
     font-size: var(--fs-hero);
-    letter-spacing: -0.09em;
+    letter-spacing: -0.04em;
     line-height: 0.85;
 }
 
 .hero[data-size="md"] .value {
     font-size: calc(var(--u) * 15);
-    letter-spacing: -0.075em;
+    letter-spacing: -0.04em;
     line-height: 0.95;
 }
 
@@ -65,7 +65,7 @@
 .stat strong {
     font-size: calc(var(--u) * 7);
     font-weight: 900;
-    letter-spacing: -0.05em;
+    letter-spacing: -0.03em;
     line-height: 1.1;
     font-variant-numeric: tabular-nums;
     overflow-wrap: anywhere;
