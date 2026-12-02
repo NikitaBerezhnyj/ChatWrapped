@@ -174,6 +174,7 @@
   color: var(--story-footer);
   font-size: var(--text-label);
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
   letter-spacing: var(--tracking-caps);
   pointer-events: none;
 }
