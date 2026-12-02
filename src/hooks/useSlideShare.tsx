@@ -67,7 +67,7 @@ export function useSlideShare(formatters: PreparedPresentation["formatters"], th
         }
       } catch (error) {
         console.error(error);
-        setNotice({ message: "Couldn't prepare the image" });
+        setNotice({ message: "Couldn't create the image. Try again." });
       } finally {
         setIsSharing(false);
       }

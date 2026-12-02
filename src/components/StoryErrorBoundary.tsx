@@ -35,7 +35,7 @@ export class StoryErrorBoundary extends Component<Props, State> {
         <div className={styles.content} role="alert">
           <PageIntro
             title="Something went wrong"
-            description="We couldn't display this story. Your conversation was not sent anywhere, it stays in your browser."
+            description="We couldn't display this story. Nothing was sent anywhere: your chat never leaves your browser. Go back and import it again."
           />
 
           <Button className={styles.button} onClick={this.props.onBack}>
