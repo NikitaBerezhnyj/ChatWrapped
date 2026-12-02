@@ -75,6 +75,18 @@
     }
 }
 
+@media (forced-colors: active) {
+    .progressTrack {
+        height: 5px;
+        border: 1px solid CanvasText;
+    }
+
+    .progressFill {
+        background: Highlight;
+        forced-color-adjust: none;
+    }
+}
+
 .header {
     position: absolute;
     top: 26px;
