@@ -5,11 +5,15 @@ import {
   type PreparedPresentation,
   type PresentationData
 } from "../core/presentation";
-import type { ChatWorkerRequest, ChatWorkerResponse } from "../workers/chat.worker";
+import type { ChatWorkerRequest, ChatWorkerResponse, ImportedChat } from "../workers/chat.worker";
+
+export type { ImportedChat };
 
 const formatterFactory = new LocalPresentationFormatterFactory();
 
-function runWorker<T extends ChatData | PresentationData>(request: ChatWorkerRequest): Promise<T> {
+function runWorker<T extends ImportedChat | PresentationData>(
+  request: ChatWorkerRequest
+): Promise<T> {
   return new Promise((resolve, reject) => {
     const worker = new Worker(new URL("../workers/chat.worker.ts", import.meta.url), {
       type: "module"
@@ -37,8 +41,8 @@ function runWorker<T extends ChatData | PresentationData>(request: ChatWorkerReq
   });
 }
 
-export function importChat(file: File): Promise<ChatData> {
-  return runWorker<ChatData>({ type: "import", file });
+export function importChat(file: File): Promise<ImportedChat> {
+  return runWorker<ImportedChat>({ type: "import", file });
 }
 
 export async function buildPresentation(

@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { StoryErrorBoundary } from "./components/StoryErrorBoundary";
-import type { ChatData } from "./core/models";
 import type { Period } from "./core/period";
 import {
   applyNames,
@@ -9,13 +8,13 @@ import {
   type PresentationNames
 } from "./core/presentation";
 import { useTheme } from "./hooks/useTheme";
-import { buildPresentation, importChat } from "./lib/chat-worker";
+import { buildPresentation, importChat, type ImportedChat } from "./lib/chat-worker";
 import CustomizePage from "./pages/CustomizePage";
 import HomePage from "./pages/HomePage";
 import StoryPage from "./pages/StoryPage";
 
 function App() {
-  const [chat, setChat] = useState<ChatData | null>(null);
+  const [imported, setImported] = useState<ImportedChat | null>(null);
   const [presentation, setPresentation] = useState<PreparedPresentation | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -36,16 +35,16 @@ function App() {
   }
 
   function handleImport(file: File) {
-    runTask(async () => setChat(await importChat(file)));
+    runTask(async () => setImported(await importChat(file)));
   }
 
   function handleStartStory(names: PresentationNames, hideTextSlides: boolean, period: Period) {
-    if (!chat) {
+    if (!imported) {
       return;
     }
 
     runTask(async () => {
-      const prepared = await buildPresentation(chat, period);
+      const prepared = await buildPresentation(imported.chat, period);
       const namedData = applyNames(prepared.data, names);
 
       setPresentation({
@@ -56,13 +55,13 @@ function App() {
   }
 
   function handleBack() {
-    setChat(null);
+    setImported(null);
     setError(null);
   }
 
   function handleCloseStory() {
     setPresentation(null);
-    setChat(null);
+    setImported(null);
   }
 
   if (presentation) {
@@ -73,10 +72,11 @@ function App() {
     );
   }
 
-  if (chat) {
+  if (imported) {
     return (
       <CustomizePage
-        chat={chat}
+        chat={imported.chat}
+        periods={imported.periods}
         isLoading={isLoading}
         error={error}
         theme={theme}

@@ -6,9 +6,8 @@ import { PageIntro } from "../components/PageIntro";
 import { PeriodPicker } from "../components/PeriodPicker";
 import { ThemePicker } from "../components/ThemePicker";
 import type { ChatData } from "../core/models";
-import { getAvailablePeriods, type Period } from "../core/period";
+import type { AvailablePeriods, Period } from "../core/period";
 import {
-  DEFAULT_PRESENTATION_FORMATTING_OPTIONS,
   getAnonymousNames,
   getDefaultNames,
   getParticipantList,
@@ -20,6 +19,7 @@ import styles from "./CustomizePage.module.css";
 
 interface CustomizePageProps {
   chat: ChatData;
+  periods: AvailablePeriods;
   theme: ThemeId;
   isLoading: boolean;
   error: string | null;
@@ -53,6 +53,7 @@ function NameField({ label, value, placeholder, onChange }: NameFieldProps) {
 
 function CustomizePage({
   chat,
+  periods,
   theme,
   isLoading,
   error,
@@ -62,10 +63,6 @@ function CustomizePage({
 }: CustomizePageProps) {
   const defaults = useMemo(() => getDefaultNames(chat), [chat]);
   const participants = useMemo(() => getParticipantList(chat), [chat]);
-  const periods = useMemo(
-    () => getAvailablePeriods(chat, DEFAULT_PRESENTATION_FORMATTING_OPTIONS.timezone),
-    [chat]
-  );
 
   const [names, setNames] = useState<PresentationNames>(defaults);
   const [hideTextSlides, setHideTextSlides] = useState(false);

@@ -1,26 +1,39 @@
 import { parseChatExport } from "../core/import/parse-chat-export";
 import type { ChatData } from "../core/models";
-import { filterChatByPeriod, type Period } from "../core/period";
+import {
+  filterChatByPeriod,
+  getAvailablePeriods,
+  type AvailablePeriods,
+  type Period
+} from "../core/period";
 import {
   DEFAULT_PRESENTATION_FORMATTING_OPTIONS,
   LocalPresentationService,
   type PresentationData
 } from "../core/presentation";
 
+export interface ImportedChat {
+  chat: ChatData;
+  periods: AvailablePeriods;
+}
+
 export type ChatWorkerRequest =
   { type: "import"; file: File } | { type: "build"; chat: ChatData; period: Period };
 
 export type ChatWorkerResponse =
-  { type: "success"; result: ChatData | PresentationData } | { type: "error"; message: string };
+  { type: "success"; result: ImportedChat | PresentationData } | { type: "error"; message: string };
 
 const presentationService = new LocalPresentationService();
 
-async function handleRequest(request: ChatWorkerRequest): Promise<ChatData | PresentationData> {
+async function handleRequest(request: ChatWorkerRequest): Promise<ImportedChat | PresentationData> {
+  const { timezone } = DEFAULT_PRESENTATION_FORMATTING_OPTIONS;
+
   if (request.type === "import") {
-    return parseChatExport(await request.file.text());
+    const chat = parseChatExport(await request.file.text());
+
+    return { chat, periods: getAvailablePeriods(chat, timezone) };
   }
 
-  const { timezone } = DEFAULT_PRESENTATION_FORMATTING_OPTIONS;
   const chat = filterChatByPeriod(request.chat, request.period, timezone);
   const { data } = await presentationService.prepare(chat, { timezone });
 
