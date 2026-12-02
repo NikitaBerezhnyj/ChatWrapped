@@ -39,7 +39,7 @@
 }
 
 .shareHeader strong {
-    font-size: calc(var(--u) * 3.4);
+    font-size: max(11px, calc(var(--u) * 3.4));
     font-weight: 900;
     font-variant-numeric: tabular-nums;
 }

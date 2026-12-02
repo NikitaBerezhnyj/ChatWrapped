@@ -31,7 +31,7 @@
     flex-wrap: wrap;
     gap: calc(var(--u) * 2) calc(var(--u) * 4);
     color: var(--story-muted);
-    font-size: calc(var(--u) * 3);
+    font-size: max(11px, calc(var(--u) * 3));
     font-weight: 650;
 }
 

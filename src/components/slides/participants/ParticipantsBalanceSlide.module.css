@@ -44,7 +44,7 @@
 .share {
     flex: none;
     color: var(--tone-accent);
-    font-size: calc(var(--u) * 3);
+    font-size: max(11px, calc(var(--u) * 3));
     font-weight: 850;
     font-variant-numeric: tabular-nums;
 }
