@@ -39,7 +39,7 @@ export function ExportGuideModal({ onClose }: Props) {
     >
       <header className={styles.header}>
         <h2 id="export-guide-title" className={styles.title}>
-          How it works
+          How to export a chat
         </h2>
 
         <form method="dialog">
@@ -54,7 +54,7 @@ export function ExportGuideModal({ onClose }: Props) {
           Open the chat in <strong>Telegram Desktop</strong>.
         </li>
         <li>
-          Open the menu <EllipsisVertical size={16} aria-label="with three dots" /> and choose{" "}
+          Open the menu <EllipsisVertical size={16} role="img" aria-label="with three dots" /> and choose{" "}
           <strong>Export chat history</strong>.
         </li>
         <li>

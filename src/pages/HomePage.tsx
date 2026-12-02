@@ -69,7 +69,7 @@ function HomePage({ isLoading, error, onImport }: HomePageProps) {
               </Button>
 
               <Button variant="outline" onClick={() => setIsGuideOpen(true)}>
-                <span>How it works?</span>
+                <span>How to export a chat</span>
                 <CircleHelp width={19} aria-hidden="true" />
               </Button>
             </div>
