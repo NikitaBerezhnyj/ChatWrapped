@@ -130,7 +130,6 @@
   background: var(--story-overlay);
   border: 1px solid var(--story-border);
   border-radius: 50%;
-  font-size: 18px;
   cursor: pointer;
   transition:
     background var(--transition-fast),
