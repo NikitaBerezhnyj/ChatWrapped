@@ -20,11 +20,8 @@
 }
 
 .brandSymbol {
-  color: var(--color-accent);
-  font-family: "Space Grotesk", var(--font-family);
-  font-size: 25px;
-  font-weight: 800;
-  letter-spacing: -2px;
+  width: 40px;
+  height: 40px;
 }
 
 .headerLabel {

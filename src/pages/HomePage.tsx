@@ -30,7 +30,11 @@ function HomePage({ isLoading, error, onImport }: HomePageProps) {
       <Page>
         <header className={styles.header}>
           <a className={styles.brand} href="./">
-            <span className={styles.brandSymbol}>cw.</span>
+            <img
+              className={styles.brandSymbol}
+              src={`${import.meta.env.BASE_URL}favicon.svg`}
+              alt=""
+            />
             <span>CHAT WRAPPED</span>
           </a>
 
