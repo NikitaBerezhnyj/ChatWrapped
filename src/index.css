@@ -7,6 +7,9 @@
 @import "./themes/retro-pop.css";
 
 :root {
+    color-scheme: dark;
+    caret-color: var(--color-accent);
+
     --font-family: "DM Sans Variable", "Helvetica Neue", Arial, sans-serif;
     --font-display: "Space Grotesk Variable", var(--font-family);
 
@@ -88,8 +91,10 @@ button {
     color: inherit;
 }
 
+a:focus-visible,
 button:focus-visible,
-input:focus-visible {
+input:focus-visible,
+select:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 4px;
 }
