@@ -38,7 +38,7 @@ async function handleRequest(request: ChatWorkerRequest): Promise<ImportedChat |
   }
 
   if (!importedChat) {
-    throw new Error("Import a chat first.");
+    throw new Error("The chat is no longer loaded. Go back and import it again.");
   }
 
   const chat = filterChatByPeriod(importedChat, request.period, timezone);
@@ -55,7 +55,7 @@ self.addEventListener("message", async (event: MessageEvent<ChatWorkerRequest>) 
   } catch (error) {
     response = {
       type: "error",
-      message: error instanceof Error ? error.message : "Unable to process this file."
+      message: error instanceof Error ? error.message : "Couldn't process this chat. Try again."
     };
   }
 

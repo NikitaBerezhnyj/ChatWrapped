@@ -1,5 +1,8 @@
 import type { TelegramExport, TelegramMessage } from "./telegram-types";
 
+const NOT_A_CHAT_EXPORT =
+  "This file isn't a Telegram chat export. In Telegram Desktop, choose Export chat history with Machine-readable JSON, then import result.json.";
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -14,7 +17,7 @@ function isTelegramMessage(value: unknown): value is TelegramMessage {
 
 export function validateTelegramExport(input: unknown): TelegramExport {
   if (!isRecord(input)) {
-    throw new Error("Invalid Telegram export: expected an object.");
+    throw new Error(NOT_A_CHAT_EXPORT);
   }
 
   if (isRecord(input.chats)) {
@@ -24,19 +27,19 @@ export function validateTelegramExport(input: unknown): TelegramExport {
   }
 
   if (typeof input.type !== "string") {
-    throw new Error("Invalid Telegram export: missing chat type.");
+    throw new Error(NOT_A_CHAT_EXPORT);
   }
 
   if (typeof input.id !== "number") {
-    throw new Error("Invalid Telegram export: missing chat ID.");
+    throw new Error(NOT_A_CHAT_EXPORT);
   }
 
   if (!Array.isArray(input.messages)) {
-    throw new Error("Invalid Telegram export: messages must be an array.");
+    throw new Error(NOT_A_CHAT_EXPORT);
   }
 
   if (!input.messages.every(isTelegramMessage)) {
-    throw new Error("Invalid Telegram export: invalid message structure.");
+    throw new Error(NOT_A_CHAT_EXPORT);
   }
 
   return input as unknown as TelegramExport;

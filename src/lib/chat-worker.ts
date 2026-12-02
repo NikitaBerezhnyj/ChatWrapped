@@ -16,7 +16,7 @@ function send<T extends ImportedChat | PresentationData>(request: ChatWorkerRequ
   const active = worker;
 
   if (!active) {
-    return Promise.reject(new Error("Import a chat first."));
+    return Promise.reject(new Error("The chat is no longer loaded. Go back and import it again."));
   }
 
   return new Promise((resolve, reject) => {
@@ -33,7 +33,11 @@ function send<T extends ImportedChat | PresentationData>(request: ChatWorkerRequ
 
     active.onerror = () => {
       discardChat();
-      reject(new Error("Unable to process this file."));
+      reject(
+        new Error(
+          "Couldn't read this file. If the chat is very large, export a shorter date range in Telegram Desktop."
+        )
+      );
     };
 
     active.postMessage(request);

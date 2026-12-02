@@ -214,7 +214,7 @@ describe("TelegramParser", () => {
           }
         ]
       })
-    ).toThrow(/timestamp/);
+    ).toThrow(/no date/);
   });
 
   it("explains how to export a single chat when given a full account export", () => {

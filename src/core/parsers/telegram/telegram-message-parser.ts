@@ -38,7 +38,9 @@ function parseTimestamp(message: TelegramMessage): number {
     }
   }
 
-  throw new Error(`Message ${message.id} has no valid timestamp.`);
+  throw new Error(
+    `Message ${message.id} has no date, so this export can't be read. Try exporting the chat again.`
+  );
 }
 
 function parseMessageType(message: TelegramMessage): MessageType {

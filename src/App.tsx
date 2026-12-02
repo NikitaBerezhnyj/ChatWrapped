@@ -23,7 +23,11 @@ function App() {
     try {
       await task();
     } catch (caughtError) {
-      setError(caughtError instanceof Error ? caughtError.message : "Unable to process this file.");
+      setError(
+        caughtError instanceof Error
+          ? caughtError.message
+          : "Couldn't process this chat. Try again."
+      );
     } finally {
       setIsLoading(false);
     }
