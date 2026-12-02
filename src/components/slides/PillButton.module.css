@@ -30,3 +30,9 @@
 .button:active {
     transform: scale(0.97);
 }
+@media (prefers-reduced-motion: reduce) {
+    .button:hover:not(:disabled),
+    .button:active {
+        transform: none;
+    }
+}

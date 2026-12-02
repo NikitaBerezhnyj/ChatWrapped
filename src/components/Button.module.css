@@ -37,3 +37,9 @@
 .outline:hover:not(:disabled) {
     background: color-mix(in srgb, var(--color-accent) 10%, transparent);
 }
+@media (prefers-reduced-motion: reduce) {
+    .button:hover:not(:disabled),
+    .button:active {
+        transform: none;
+    }
+}

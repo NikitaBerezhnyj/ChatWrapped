@@ -17,7 +17,7 @@
     border: 1px solid var(--story-border);
     border-radius: calc(var(--u) * 3);
     background: var(--story-decoration-fill);
-    animation: enter 400ms ease both;
+    animation: enter 400ms var(--ease-out-expo) both;
     animation-delay: calc(var(--index) * 45ms);
 }
 
@@ -58,5 +58,16 @@
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .item {
+        animation-name: fade;
+    }
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
     }
 }

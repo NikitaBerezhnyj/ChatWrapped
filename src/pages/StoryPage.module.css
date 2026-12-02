@@ -248,14 +248,18 @@
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@keyframes pulse {
+    50% {
+        opacity: 0.35;
+    }
+}
 
-    .story *:not(.progressFill),
-    .story *::before,
-    .story *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+@media (prefers-reduced-motion: reduce) {
+    .spinner {
+        animation: pulse 1.4s ease-in-out infinite;
+    }
+
+    .iconButton:active:not(:disabled) {
+        transform: none;
     }
 }
